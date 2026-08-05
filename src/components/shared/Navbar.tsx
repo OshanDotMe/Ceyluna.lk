@@ -123,7 +123,7 @@ export default function Navbar() {
               Categories
             </button>
             {categoriesOpen && (
-              <div className="glass-strong absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[580px] rounded-3xl p-4 grid grid-cols-2 gap-1 animate-in fade-in zoom-in-95 duration-150">
+              <div className="glass-strong absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[580px] rounded-3xl p-4 grid grid-cols-2 gap-1 animate-in fade-in zoom-in-95 duration-150 before:content-[''] before:absolute before:-top-3 before:left-0 before:w-full before:h-3">
                 {CATEGORIES.map((cat) => (
                   <Link
                     key={cat.slug}
