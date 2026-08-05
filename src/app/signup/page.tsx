@@ -1,15 +1,13 @@
-// File: src/app/signup/page.tsx
 'use client';
-export const dynamic = 'force-dynamic';
 
-import { useState, useTransition } from 'react';
+import { useState, useTransition, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { User, Mail, Lock, Heart, Store } from 'lucide-react';
 import AuthCard from '@/components/auth/AuthCard';
 import { signupAction } from './actions';
 import { cn } from '@/lib/utils';
 
-export default function SignupPage() {
+function SignupForm() {
   const searchParams = useSearchParams();
   const [role, setRole] = useState<'couple' | 'vendor'>(
     (searchParams.get('role') as 'couple' | 'vendor') || 'couple'
@@ -21,14 +19,13 @@ export default function SignupPage() {
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  // Clears any previously shown error whenever the user edits any field
   const clearError = () => {
     if (error) setError(null);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setError(null); // always clear at the start of a fresh submit attempt
+    setError(null);
 
     const formData = new FormData();
     formData.set('fullName', fullName);
@@ -38,9 +35,6 @@ export default function SignupPage() {
 
     startTransition(async () => {
       const result = await signupAction(formData);
-      // If we get a result back at all, it means signup did NOT redirect —
-      // i.e. it failed. A successful signup throws via redirect() and never
-      // reaches this line.
       if (result && !result.success) {
         setError(result.error || 'Something went wrong. Please try again.');
       }
@@ -167,5 +161,13 @@ export default function SignupPage() {
         </button>
       </form>
     </AuthCard>
+  );
+}
+
+export default function SignupPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-sm text-gray-500">Loading...</div>}>
+      <SignupForm />
+    </Suspense>
   );
 }

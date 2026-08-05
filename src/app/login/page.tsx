@@ -1,15 +1,13 @@
-// File: src/app/login/page.tsx
 'use client';
-export const dynamic = 'force-dynamic';
 
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Mail, Lock } from 'lucide-react';
 import AuthCard from '@/components/auth/AuthCard';
 import { createClient } from '@/lib/supabase/client';
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get('redirect') || '/';
@@ -33,11 +31,6 @@ export default function LoginPage() {
 
     const supabase = createClient();
 
-    // Signing in via the browser client — not a Server Action — is what
-    // makes onAuthStateChange fire immediately in components like the
-    // Navbar. A server-only sign-in sets the cookie but never tells the
-    // client-side Supabase instance a session now exists, which is why
-    // the dashboard/admin icons only appeared after a manual refresh.
     const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
 
     setSubmitting(false);
@@ -129,5 +122,13 @@ export default function LoginPage() {
         </button>
       </form>
     </AuthCard>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-sm text-gray-500">Loading...</div>}>
+      <LoginForm />
+    </Suspense>
   );
 }
