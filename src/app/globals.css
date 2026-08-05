@@ -1,27 +1,92 @@
+/* File: src/app/globals.css */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  * {
+    @apply border-cherry/10;
+  }
+  body {
+    @apply antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading leading-snug;
+  }
+  p {
+    @apply leading-relaxed;
+  }
+  ::selection {
+    @apply bg-cherry/20 text-cherry dark:text-gold;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Custom scrollbar — WebKit (Chrome, Edge, Safari) */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-ivory dark:bg-obsidian;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cherry/30 dark:bg-gold/25;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cherry/50 dark:bg-gold/40;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-corner {
+    @apply bg-ivory dark:bg-obsidian;
+  }
+
+  /* Custom scrollbar — Firefox */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(122, 0, 22, 0.3) transparent;
+  }
+
+  html.dark {
+    scrollbar-color: rgba(212, 175, 55, 0.25) transparent;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .glass {
+    @apply bg-white/40 dark:bg-obsidian/40 backdrop-blur-xl
+           border border-white/30 dark:border-white/10
+           shadow-2xl shadow-cherry/5;
+  }
+  .glass-strong {
+    @apply bg-white/70 dark:bg-obsidian/70 backdrop-blur-xl
+           border border-white/40 dark:border-white/10
+           shadow-2xl shadow-cherry/10;
+  }
+  .glass-subtle {
+    @apply bg-white/25 dark:bg-obsidian/30 backdrop-blur-lg
+           border border-white/25 dark:border-white/10
+           shadow-xl shadow-cherry/5;
+  }
+  .text-gradient-cherry {
+    @apply bg-cherry-gradient bg-clip-text text-transparent;
+  }
+  .text-gradient-gold {
+    @apply bg-gold-gradient bg-clip-text text-transparent;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .heading-safe {
+    @apply leading-snug pb-1;
   }
 }

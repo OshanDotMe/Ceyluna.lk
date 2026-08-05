@@ -1,0 +1,361 @@
+// File: src/components/dashboard/ProfileSettingsTab.tsx
+'use client';
+
+import { useState, useRef } from 'react';
+import Image from 'next/image';
+import { motion } from 'framer-motion';
+import { Camera, Save, Loader2, ImagePlus } from 'lucide-react';
+import { createClient } from '@/lib/supabase/client';
+import { CATEGORIES, PROVINCES } from '@/lib/constants';
+import { Vendor } from '@/types';
+import { cn } from '@/lib/utils';
+import { validateImageFile } from '@/lib/uploadValidation';
+
+export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
+  const supabase = createClient();
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [uploadingCover, setUploadingCover] = useState(false);
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const [uploadingLogo, setUploadingLogo] = useState(false);
+  const [coverUrl, setCoverUrl] = useState(vendor.coverPhoto || '');
+  const [avatarUrl, setAvatarUrl] = useState(vendor.avatar || '');
+  const [logoUrl, setLogoUrl] = useState(vendor.logoUrl || '');
+
+  const coverInputRef = useRef<HTMLInputElement>(null);
+  const avatarInputRef = useRef<HTMLInputElement>(null);
+  const logoInputRef = useRef<HTMLInputElement>(null);
+
+  const [form, setForm] = useState({
+    name: vendor.name,
+    category: vendor.category,
+    province: vendor.province,
+    district: vendor.district,
+    city: vendor.city,
+    whatsappNumber: vendor.whatsappNumber,
+    shortDescription: vendor.shortDescription || '',
+    fullDescription: vendor.fullDescription || '',
+  });
+
+  const availableDistricts = PROVINCES.find((p) => p.name === form.province)?.districts || [];
+
+  const handleChange = (field: keyof typeof form, value: string) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+    setSaved(false);
+  };
+
+  const uploadImage = async (
+    file: File,
+    bucket: 'vendor-covers' | 'vendor-avatars' | 'vendor-logos',
+    column: 'cover_photo' | 'avatar' | 'logo_url',
+    setUrl: (url: string) => void,
+    setUploading: (v: boolean) => void
+  ) => {
+    // 1. File Validation Check
+    const validationError = validateImageFile(file);
+    if (validationError) {
+      alert(validationError);
+      return;
+    }
+
+    setUploading(true);
+    const ext = file.name.split('.').pop();
+    const path = `${vendor.id}/${column}-${Date.now()}.${ext}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from(bucket)
+      .upload(path, file, { upsert: true });
+
+    if (uploadError) {
+      console.error(`Error uploading ${column}:`, uploadError.message);
+      setUploading(false);
+      return;
+    }
+
+    const { data: publicUrlData } = supabase.storage.from(bucket).getPublicUrl(path);
+    const publicUrl = publicUrlData.publicUrl;
+
+    const { error: updateError } = await supabase
+      .from('vendors')
+      .update({ [column]: publicUrl })
+      .eq('id', vendor.id);
+
+    if (updateError) {
+      console.error(`Error saving ${column} URL:`, updateError.message);
+    } else {
+      setUrl(publicUrl);
+    }
+    setUploading(false);
+  };
+
+  const handleSave = async () => {
+    setSaving(true);
+    const { error } = await supabase
+      .from('vendors')
+      .update({
+        name: form.name,
+        category: form.category,
+        province: form.province,
+        district: form.district,
+        city: form.city,
+        whatsapp_number: form.whatsappNumber,
+        short_description: form.shortDescription,
+        full_description: form.fullDescription,
+      })
+      .eq('id', vendor.id);
+
+    setSaving(false);
+    if (error) {
+      console.error('Error saving profile:', error.message);
+      return;
+    }
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2500);
+  };
+
+  const fieldClass =
+    'w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-white/[0.06] border border-white/50 dark:border-white/10 text-sm outline-none focus:border-cherry/50 dark:focus:border-gold/50 focus:ring-2 focus:ring-cherry/10 dark:focus:ring-gold/10 transition-all placeholder:text-obsidian/35 dark:placeholder:text-ivory/35';
+  const labelClass =
+    'text-xs font-semibold uppercase tracking-widest text-obsidian/50 dark:text-ivory/50 mb-2 block';
+
+  return (
+    <div className="space-y-6">
+      {/* Cover + Avatar */}
+      <div className="glass rounded-3xl overflow-hidden">
+        <div className="relative h-40 md:h-52 bg-cherry/10 dark:bg-gold/10">
+          {coverUrl && (
+            <Image src={coverUrl} alt="Cover" fill sizes="100vw" className="object-cover" />
+          )}
+
+          <input
+            ref={coverInputRef}
+            type="file"
+            accept="image/*"
+            hidden
+            disabled={uploadingCover}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) uploadImage(file, 'vendor-covers', 'cover_photo', setCoverUrl, setUploadingCover);
+              e.target.value = '';
+            }}
+          />
+          <motion.button
+            whileTap={{ scale: 0.96 }}
+            type="button"
+            onClick={() => coverInputRef.current?.click()}
+            disabled={uploadingCover}
+            className="absolute bottom-3 right-3 z-10 flex items-center gap-2 bg-white/80 dark:bg-obsidian/70 backdrop-blur-md border border-white/50 dark:border-white/10 px-3.5 py-2.5 rounded-xl text-xs font-semibold hover:bg-white/95 dark:hover:bg-obsidian/90 transition-colors cursor-pointer disabled:opacity-60 shadow-glass"
+          >
+            {uploadingCover ? <Loader2 size={14} className="animate-spin" /> : <Camera size={14} />}
+            {uploadingCover ? 'Uploading...' : 'Change Cover'}
+          </motion.button>
+        </div>
+
+        <div className="relative px-6 pb-6">
+          <div className="flex items-end gap-4">
+            {/* Avatar */}
+            <div className="relative -mt-12 w-24 h-24 rounded-2xl overflow-hidden border-4 border-ivory dark:border-obsidian shadow-luxury-lg bg-cherry/5 dark:bg-gold/5 shrink-0">
+              {avatarUrl && <Image src={avatarUrl} alt="Avatar" fill sizes="96px" className="object-cover" />}
+
+              <input
+                ref={avatarInputRef}
+                type="file"
+                accept="image/*"
+                hidden
+                disabled={uploadingAvatar}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) uploadImage(file, 'vendor-avatars', 'avatar', setAvatarUrl, setUploadingAvatar);
+                  e.target.value = '';
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => avatarInputRef.current?.click()}
+                disabled={uploadingAvatar}
+                className="absolute inset-0 z-10 bg-obsidian/55 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity"
+              >
+                {uploadingAvatar ? (
+                  <Loader2 size={18} className="text-white animate-spin" />
+                ) : (
+                  <Camera size={18} className="text-white" />
+                )}
+              </button>
+            </div>
+
+            {/* Logo — separate circular badge upload */}
+            <div className="relative -mt-6 w-16 h-16 rounded-full overflow-hidden border-4 border-ivory dark:border-obsidian shadow-luxury bg-white dark:bg-obsidianLight shrink-0">
+              {logoUrl ? (
+                <Image src={logoUrl} alt="Logo" fill sizes="64px" className="object-cover" />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-cherry/5 dark:bg-gold/5">
+                  <ImagePlus size={18} className="text-cherry/40 dark:text-gold/40" />
+                </div>
+              )}
+
+              <input
+                ref={logoInputRef}
+                type="file"
+                accept="image/*"
+                hidden
+                disabled={uploadingLogo}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) uploadImage(file, 'vendor-logos', 'logo_url', setLogoUrl, setUploadingLogo);
+                  e.target.value = '';
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => logoInputRef.current?.click()}
+                disabled={uploadingLogo}
+                className="absolute inset-0 z-10 bg-obsidian/55 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity"
+              >
+                {uploadingLogo ? (
+                  <Loader2 size={15} className="text-white animate-spin" />
+                ) : (
+                  <Camera size={15} className="text-white" />
+                )}
+              </button>
+            </div>
+
+            <div className="pb-1">
+              <p className="text-xs font-semibold text-obsidian/60 dark:text-ivory/60">Business Logo</p>
+              <p className="text-xs text-obsidian/40 dark:text-ivory/40">
+                Shown on your vendor card, separate from your profile photo
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Form */}
+      <div className="glass rounded-3xl p-6 md:p-8 space-y-6">
+        <h2 className="heading-safe font-heading text-2xl font-medium">Business Information</h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label className={labelClass}>Business Name</label>
+            <input
+              type="text"
+              value={form.name}
+              onChange={(e) => handleChange('name', e.target.value)}
+              className={fieldClass}
+            />
+          </div>
+
+          <div>
+            <label className={labelClass}>Category</label>
+            <select
+              value={form.category}
+              onChange={(e) => handleChange('category', e.target.value)}
+              className={cn(fieldClass, 'cursor-pointer')}
+            >
+              {CATEGORIES.map((cat) => (
+                <option key={cat.slug} value={cat.slug}>
+                  {cat.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className={labelClass}>Province</label>
+            <select
+              value={form.province}
+              onChange={(e) => handleChange('province', e.target.value)}
+              className={cn(fieldClass, 'cursor-pointer')}
+            >
+              {PROVINCES.map((p) => (
+                <option key={p.name} value={p.name}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className={labelClass}>District</label>
+            <select
+              value={form.district}
+              onChange={(e) => handleChange('district', e.target.value)}
+              className={cn(fieldClass, 'cursor-pointer')}
+            >
+              {availableDistricts.map((d) => (
+                <option key={d} value={d}>
+                  {d}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className={labelClass}>City</label>
+            <input
+              type="text"
+              value={form.city}
+              onChange={(e) => handleChange('city', e.target.value)}
+              className={fieldClass}
+            />
+          </div>
+
+          <div>
+            <label className={labelClass}>WhatsApp Number</label>
+            <input
+              type="text"
+              value={form.whatsappNumber}
+              onChange={(e) => handleChange('whatsappNumber', e.target.value)}
+              placeholder="94771234567"
+              className={fieldClass}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className={labelClass}>Short Description</label>
+          <input
+            type="text"
+            value={form.shortDescription}
+            onChange={(e) => handleChange('shortDescription', e.target.value)}
+            maxLength={100}
+            className={fieldClass}
+          />
+          <p className="text-xs text-obsidian/45 dark:text-ivory/45 mt-1.5">
+            {form.shortDescription.length}/100 — shown on cards and search results
+          </p>
+        </div>
+
+        <div>
+          <label className={labelClass}>Full Description</label>
+          <textarea
+            value={form.fullDescription}
+            onChange={(e) => handleChange('fullDescription', e.target.value)}
+            rows={5}
+            className={cn(fieldClass, 'resize-none leading-relaxed')}
+          />
+        </div>
+
+        <div className="flex items-center gap-4 pt-2">
+          <motion.button
+            whileTap={{ scale: 0.98 }}
+            onClick={handleSave}
+            disabled={saving}
+            className="flex items-center gap-2 bg-cherry hover:bg-cherry-dark disabled:opacity-60 text-white text-sm font-semibold px-6 py-3 rounded-xl transition-colors shadow-luxury"
+          >
+            {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
+            {saving ? 'Saving...' : 'Save Changes'}
+          </motion.button>
+          {saved && (
+            <motion.span
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="text-sm text-green-600 dark:text-green-400 font-medium"
+            >
+              Saved successfully
+            </motion.span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
