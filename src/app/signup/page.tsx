@@ -1,5 +1,6 @@
 // File: src/app/signup/page.tsx
 'use client';
+export const dynamic = 'force-dynamic';
 
 import { useState, useTransition } from 'react';
 import { useSearchParams } from 'next/navigation';
