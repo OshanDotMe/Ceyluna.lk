@@ -9,6 +9,7 @@
   }
   body {
     @apply antialiased;
+    overscroll-behavior-y: none;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading leading-snug;
@@ -22,8 +23,8 @@
 
   /* Custom scrollbar — WebKit (Chrome, Edge, Safari) */
   ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
   }
 
   ::-webkit-scrollbar-track {
@@ -59,19 +60,19 @@
 
 @layer utilities {
   .glass {
-    @apply bg-white/40 dark:bg-obsidian/40 backdrop-blur-xl
-           border border-white/30 dark:border-white/10
-           shadow-2xl shadow-cherry/5;
+    @apply bg-white/90 dark:bg-obsidian/90 md:bg-white/40 md:dark:bg-obsidian/40 
+           md:backdrop-blur-xl border border-white/30 dark:border-white/10 
+           shadow-lg md:shadow-2xl md:shadow-cherry/5;
   }
   .glass-strong {
-    @apply bg-white/70 dark:bg-obsidian/70 backdrop-blur-xl
-           border border-white/40 dark:border-white/10
-           shadow-2xl shadow-cherry/10;
+    @apply bg-white/95 dark:bg-obsidian/95 md:bg-white/70 md:dark:bg-obsidian/70 
+           md:backdrop-blur-xl border border-white/40 dark:border-white/10 
+           shadow-lg md:shadow-2xl md:shadow-cherry/10;
   }
   .glass-subtle {
-    @apply bg-white/25 dark:bg-obsidian/30 backdrop-blur-lg
-           border border-white/25 dark:border-white/10
-           shadow-xl shadow-cherry/5;
+    @apply bg-white/80 dark:bg-obsidian/80 md:bg-white/25 md:dark:bg-obsidian/30 
+           md:backdrop-blur-lg border border-white/25 dark:border-white/10 
+           shadow-md md:shadow-xl md:shadow-cherry/5;
   }
   .text-gradient-cherry {
     @apply bg-cherry-gradient bg-clip-text text-transparent;
