@@ -50,15 +50,11 @@
 }
 
 @layer utilities {
-  /*
-    Desktop: full frosted-glass effect via backdrop-blur-xl.
-    Mobile GPUs choke when several of these are stacked and repainting
-    during scroll (fixed navbar + hero card + search bar + grid cards all
-    at once). Below 768px we drop blur intensity sharply and raise the
-    background opacity to compensate visually — the card still reads as
-    "glass," it just isn't literally frosting the pixels behind it as
-    expensively.
-  */
+  .nav-scrolled {
+    @apply bg-white/70 dark:bg-obsidian/70 backdrop-blur-xl
+           border border-white/40 dark:border-white/10
+           shadow-2xl shadow-cherry/10;
+  }
   .glass {
     @apply bg-white/40 dark:bg-obsidian/40 backdrop-blur-xl
            border border-white/30 dark:border-white/10
@@ -105,14 +101,16 @@
   against the utility classes above without needing !important everywhere.
   Targets real mobile viewports, not just narrow desktop windows.
 */
+/* File: src/app/globals.css — add to the mobile media query block */
+
 @media (max-width: 767px) {
-  .glass {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    background-color: rgba(255, 255, 255, 0.62);
+  .nav-scrolled {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: rgba(255, 255, 255, 0.92);
   }
-  .dark .glass {
-    background-color: rgba(13, 13, 17, 0.62);
+  .dark .nav-scrolled {
+    background-color: rgba(13, 13, 17, 0.92);
   }
 
   .glass-strong {
