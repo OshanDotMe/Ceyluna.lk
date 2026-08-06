@@ -1,6 +1,6 @@
 // File: src/lib/mockVendorDetail.ts
 import { supabase } from './supabaseClient';
-import { PortfolioImage, QualificationDoc, Review, VendorStatus } from '@/types';
+import { PortfolioImage, QualificationDoc, Review, VendorStatus, PricingType, PricingPackage } from '@/types';
 import { mapDbVendorToVendor } from './mockVendors';
 
 export interface VendorDetail {
@@ -23,16 +23,15 @@ export interface VendorDetail {
   whatsappNumber: string;
   shortDescription: string;
   fullDescription?: string;
+  startingPrice?: number;
+  pricingType?: PricingType;
+  packages?: PricingPackage[];
   createdAt: string;
   portfolio: PortfolioImage[];
   qualifications: QualificationDoc[];
   reviews: Review[];
 }
 
-/**
- * Fetches a single vendor with all related data
- * (portfolio, qualifications, reviews) via Supabase joins.
- */
 export async function getVendorById(id: string): Promise<VendorDetail | null> {
   const { data: vendorRow, error: vendorError } = await supabase
     .from('vendors')
@@ -47,21 +46,9 @@ export async function getVendorById(id: string): Promise<VendorDetail | null> {
 
   const [{ data: portfolioRows }, { data: qualificationRows }, { data: reviewRows }] =
     await Promise.all([
-      supabase
-        .from('portfolio')
-        .select('*')
-        .eq('vendor_id', id)
-        .order('sort_order', { ascending: true }),
-      supabase
-        .from('qualifications')
-        .select('*')
-        .eq('vendor_id', id)
-        .order('uploaded_at', { ascending: false }),
-      supabase
-        .from('reviews')
-        .select('*')
-        .eq('vendor_id', id)
-        .order('created_at', { ascending: false }),
+      supabase.from('portfolio').select('*').eq('vendor_id', id).order('sort_order', { ascending: true }),
+      supabase.from('qualifications').select('*').eq('vendor_id', id).order('uploaded_at', { ascending: false }),
+      supabase.from('reviews').select('*').eq('vendor_id', id).order('created_at', { ascending: false }),
     ]);
 
   const vendor = mapDbVendorToVendor(vendorRow);

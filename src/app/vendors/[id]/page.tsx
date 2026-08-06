@@ -10,10 +10,8 @@ import QualificationsCV from '@/components/vendors/QualificationsCV';
 import ReviewSystem from '@/components/vendors/ReviewSystem';
 import WriteReviewForm from '@/components/vendors/WriteReviewForm';
 import CustomWhatsAppButton from '@/components/vendors/CustomWhatsAppButton';
+import PricingPackages from '@/components/vendors/PricingPackages';
 
-// Deferred: the lightbox's modal/Framer Motion code only ships to the
-// browser once this section actually renders — not part of the initial
-// page bundle every mobile visitor has to download and parse.
 const PortfolioLightbox = nextDynamic(() => import('@/components/vendors/PortfolioLightbox'), {
   loading: () => (
     <div className="glass rounded-3xl h-64 flex items-center justify-center">
@@ -108,6 +106,15 @@ export default async function VendorProfilePage({ params }: { params: { id: stri
           <p className="text-sm md:text-base leading-relaxed text-obsidian/70 dark:text-ivory/70 max-w-3xl">
             {vendor.fullDescription}
           </p>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="heading-safe font-heading text-2xl font-medium mb-4">Pricing & Packages</h2>
+          <PricingPackages
+            startingPrice={vendor.startingPrice}
+            pricingType={vendor.pricingType}
+            packages={vendor.packages}
+          />
         </section>
 
         <section className="mb-10">

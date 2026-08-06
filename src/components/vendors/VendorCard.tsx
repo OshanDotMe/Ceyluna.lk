@@ -10,6 +10,7 @@ import { Vendor } from '@/types';
 import { CATEGORIES } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { getFavoriteIds, toggleFavorite } from '@/lib/favorites';
+import { formatLKR } from '@/lib/constants';
 
 export default function VendorCard({ vendor, index = 0 }: { vendor: Vendor; index?: number }) {
   const [isFavorited, setIsFavorited] = useState(false);
@@ -117,11 +118,18 @@ export default function VendorCard({ vendor, index = 0 }: { vendor: Vendor; inde
           <p className="text-sm leading-relaxed text-obsidian/65 dark:text-ivory/65 mb-3 line-clamp-2">
             {vendor.shortDescription}
           </p>
-          <div className="flex items-center gap-1.5 text-xs text-obsidian/55 dark:text-ivory/55 truncate">
-            <MapPin size={12} className="shrink-0" />
-            <span className="truncate">
-              {vendor.city}, {vendor.district}
-            </span>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 text-xs text-obsidian/55 dark:text-ivory/55 truncate min-w-0">
+              <MapPin size={12} className="shrink-0" />
+              <span className="truncate">
+                {vendor.city}, {vendor.district}
+              </span>
+            </div>
+            {vendor.startingPrice && (
+              <span className="shrink-0 bg-cherry/10 dark:bg-gold/10 text-cherry dark:text-gold text-xs font-semibold px-2.5 py-1 rounded-full whitespace-nowrap">
+                From {formatLKR(vendor.startingPrice)}
+              </span>
+            )}
           </div>
         </div>
       </Link>

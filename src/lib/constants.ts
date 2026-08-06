@@ -1,6 +1,18 @@
 // File: src/lib/constants.ts
 import { Category, Province } from '@/types';
 
+export const PRICING_TYPE_LABELS: Record<string, string> = {
+  per_day: 'per day',
+  per_event: 'per event',
+  starting_package: 'starting package',
+  per_person: 'per person',
+  per_hour: 'per hour',
+};
+
+export function formatLKR(amount: number): string {
+  return `LKR ${amount.toLocaleString('en-LK')}`;
+}
+
 export const CATEGORIES: Category[] = [
   { slug: 'photography', name: 'Photographers & Cinematographers', image: '/categories/photography.jpeg', description: 'Capture your special moments in timeless elegance.' },
   { slug: 'venues', name: 'Venues & Banquet Halls', image: '/categories/venues.jpeg', description: 'Stunning locations for your dream celebration.' },

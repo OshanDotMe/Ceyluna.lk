@@ -2,6 +2,13 @@
 
 export type UserRole = 'admin' | 'vendor' | 'couple';
 export type VendorStatus = 'pending' | 'approved' | 'rejected' | 'suspended';
+export type PricingType = 'per_day' | 'per_event' | 'starting_package' | 'per_person' | 'per_hour';
+
+export interface PricingPackage {
+  name: string;
+  price: number;
+  features: string[];
+}
 
 export interface Profile {
   id: string;
@@ -74,6 +81,9 @@ export interface Vendor {
   whatsappNumber: string;
   shortDescription: string;
   fullDescription?: string;
+  startingPrice?: number;
+  pricingType?: PricingType;
+  packages?: PricingPackage[];
   portfolio?: PortfolioImage[];
   qualifications?: QualificationDoc[];
   createdAt: string;

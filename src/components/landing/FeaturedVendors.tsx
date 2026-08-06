@@ -5,6 +5,7 @@ import { Star, BadgeCheck, MapPin, ArrowRight } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { mapDbVendorToVendor } from '@/lib/mockVendors';
 import { cn } from '@/lib/utils';
+import { formatLKR } from '@/lib/constants';
 
 export default async function FeaturedVendors() {
   const supabase = await createClient();
@@ -106,7 +107,7 @@ export default async function FeaturedVendors() {
                   </span>
                 </div>
                 <span className="shrink-0 bg-gold hover:bg-gold-dark text-white text-xs font-semibold px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap">
-                  Inquire →
+                  {vendor.startingPrice ? `From ${formatLKR(vendor.startingPrice)}` : 'Inquire →'}
                 </span>
               </div>
             </div>

@@ -34,6 +34,9 @@ export async function getFilteredVendors(
   return { vendors: (data || []).map(mapDbVendorToVendor), total: count || 0 };
 }
 
+// File: src/lib/mockVendors.ts
+// Only mapDbVendorToVendor changes — add the three new fields
+
 export function mapDbVendorToVendor(row: any): Vendor {
   return {
     id: row.id,
@@ -55,6 +58,9 @@ export function mapDbVendorToVendor(row: any): Vendor {
     whatsappNumber: row.whatsapp_number,
     shortDescription: row.short_description,
     fullDescription: row.full_description,
+    startingPrice: row.starting_price != null ? Number(row.starting_price) : undefined,
+    pricingType: row.pricing_type || undefined,
+    packages: Array.isArray(row.packages) ? row.packages : [],
     createdAt: row.created_at,
   };
 }
