@@ -32,6 +32,7 @@ export default function HeroSection() {
           fill
           priority
           fetchPriority="high"
+          quality={65}
           sizes="100vw"
           className="object-cover object-center"
         />

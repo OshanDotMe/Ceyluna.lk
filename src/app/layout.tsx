@@ -8,19 +8,21 @@ import './globals.css';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['400', '500', '600'], // trimmed from 5 weights to 3 actually used at scale in headings
+  weight: ['400', '500', '600'],
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
   display: 'swap',
   preload: true,
+  adjustFontFallback: true, // <- මෙතනට එකතු කරන්න
 });
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'], // trimmed 300/800 — not used anywhere in body copy
+  weight: ['400', '500', '600', '700'],
   variable: '--font-jakarta',
   display: 'swap',
   preload: true,
+  adjustFontFallback: true, // <- මෙතනට එකතු කරන්න
 });
 
 export const metadata: Metadata = {
