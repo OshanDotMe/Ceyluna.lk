@@ -13,7 +13,7 @@ const cormorant = Cormorant_Garamond({
   variable: '--font-cormorant',
   display: 'swap',
   preload: true,
-  adjustFontFallback: true, // <- මෙතනට එකතු කරන්න
+  adjustFontFallback: true,
 });
 
 const jakarta = Plus_Jakarta_Sans({
@@ -22,7 +22,7 @@ const jakarta = Plus_Jakarta_Sans({
   variable: '--font-jakarta',
   display: 'swap',
   preload: true,
-  adjustFontFallback: true, // <- මෙතනට එකතු කරන්න
+  adjustFontFallback: true,
 });
 
 export const metadata: Metadata = {
