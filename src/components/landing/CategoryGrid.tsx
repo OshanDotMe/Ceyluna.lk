@@ -68,7 +68,7 @@ export default function CategoryGrid() {
                 src={cat.image}
                 alt={cat.name}
                 fill
-                quality={60}
+                quality={75}
                 sizes="260px"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
               />
