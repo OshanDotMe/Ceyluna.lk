@@ -1,173 +1,53 @@
-'use client';
+// File: src/app/signup/page.tsx
+import { Suspense } from 'react';
+import Link from 'next/link';
+import SignupForm from './SignupForm';
 
-import { useState, useTransition, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { User, Mail, Lock, Heart, Store } from 'lucide-react';
-import AuthCard from '@/components/auth/AuthCard';
-import { signupAction } from './actions';
-import { cn } from '@/lib/utils';
-
-function SignupForm() {
-  const searchParams = useSearchParams();
-  const [role, setRole] = useState<'couple' | 'vendor'>(
-    (searchParams.get('role') as 'couple' | 'vendor') || 'couple'
-  );
-
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
-
-  const clearError = () => {
-    if (error) setError(null);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-
-    const formData = new FormData();
-    formData.set('fullName', fullName);
-    formData.set('email', email);
-    formData.set('password', password);
-    formData.set('role', role);
-
-    startTransition(async () => {
-      const result = await signupAction(formData);
-      if (result && !result.success) {
-        setError(result.error || 'Something went wrong. Please try again.');
-      }
-    });
-  };
-
+function SignupFormFallback() {
   return (
-    <AuthCard
-      title="Create Your Account"
-      subtitle="Join Ceylon Wedding as a couple planning your big day, or as a vendor."
-      footerText="Already have an account?"
-      footerLinkText="Log in"
-      footerLinkHref="/login"
-    >
-      {error && (
-        <div className="mb-5 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/20 text-sm leading-relaxed text-red-700 dark:text-red-400">
-          {error}
-        </div>
-      )}
-
+    <div className="space-y-4 animate-pulse">
       <div className="grid grid-cols-2 gap-3 mb-6">
-        <button
-          type="button"
-          onClick={() => {
-            setRole('couple');
-            clearError();
-          }}
-          className={cn(
-            'flex flex-col items-center gap-2 py-4 rounded-2xl border transition-colors',
-            role === 'couple'
-              ? 'bg-cherry text-white border-cherry'
-              : 'bg-white/30 dark:bg-white/5 border-white/40 dark:border-white/10 text-obsidian/60 dark:text-ivory/60'
-          )}
-        >
-          <Heart size={20} />
-          <span className="text-sm font-medium">I'm a Couple</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setRole('vendor');
-            clearError();
-          }}
-          className={cn(
-            'flex flex-col items-center gap-2 py-4 rounded-2xl border transition-colors',
-            role === 'vendor'
-              ? 'bg-cherry text-white border-cherry'
-              : 'bg-white/30 dark:bg-white/5 border-white/40 dark:border-white/10 text-obsidian/60 dark:text-ivory/60'
-          )}
-        >
-          <Store size={20} />
-          <span className="text-sm font-medium">I'm a Vendor</span>
-        </button>
+        <div className="h-20 rounded-2xl bg-white/30 dark:bg-white/5" />
+        <div className="h-20 rounded-2xl bg-white/30 dark:bg-white/5" />
       </div>
-
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label className="text-xs font-semibold uppercase tracking-widest text-obsidian/50 dark:text-ivory/50 mb-2 block">
-            Full Name
-          </label>
-          <div className="relative">
-            <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-cherry dark:text-gold" />
-            <input
-              type="text"
-              required
-              value={fullName}
-              onChange={(e) => {
-                setFullName(e.target.value);
-                clearError();
-              }}
-              placeholder="Amaya Perera"
-              className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/50 dark:bg-white/[0.06] border border-white/50 dark:border-white/10 text-sm outline-none focus:border-cherry/50 dark:focus:border-gold/50 focus:ring-2 focus:ring-cherry/10 dark:focus:ring-gold/10 transition-all"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="text-xs font-semibold uppercase tracking-widest text-obsidian/50 dark:text-ivory/50 mb-2 block">
-            Email
-          </label>
-          <div className="relative">
-            <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-cherry dark:text-gold" />
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                clearError();
-              }}
-              placeholder="you@example.com"
-              className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/50 dark:bg-white/[0.06] border border-white/50 dark:border-white/10 text-sm outline-none focus:border-cherry/50 dark:focus:border-gold/50 focus:ring-2 focus:ring-cherry/10 dark:focus:ring-gold/10 transition-all"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="text-xs font-semibold uppercase tracking-widest text-obsidian/50 dark:text-ivory/50 mb-2 block">
-            Password
-          </label>
-          <div className="relative">
-            <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-cherry dark:text-gold" />
-            <input
-              type="password"
-              required
-              minLength={8}
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                clearError();
-              }}
-              placeholder="At least 8 characters"
-              className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/50 dark:bg-white/[0.06] border border-white/50 dark:border-white/10 text-sm outline-none focus:border-cherry/50 dark:focus:border-gold/50 focus:ring-2 focus:ring-cherry/10 dark:focus:ring-gold/10 transition-all"
-            />
-          </div>
-        </div>
-
-        <button
-          type="submit"
-          disabled={isPending}
-          className="w-full bg-cherry hover:bg-cherry-dark disabled:opacity-60 text-white text-sm font-semibold py-3.5 rounded-xl transition-colors shadow-luxury"
-        >
-          {isPending ? 'Creating account...' : role === 'vendor' ? 'Create Vendor Account' : 'Create Account'}
-        </button>
-      </form>
-    </AuthCard>
+      <div className="h-12 rounded-xl bg-white/30 dark:bg-white/5" />
+      <div className="h-12 rounded-xl bg-white/30 dark:bg-white/5" />
+      <div className="h-12 rounded-xl bg-white/30 dark:bg-white/5" />
+      <div className="h-12 rounded-xl bg-cherry/20" />
+    </div>
   );
 }
 
 export default function SignupPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-sm text-gray-500">Loading...</div>}>
-      <SignupForm />
-    </Suspense>
+    <section className="relative min-h-screen flex items-center justify-center px-6 py-32 overflow-hidden">
+      <div className="absolute inset-0 -z-10 bg-ivory dark:bg-obsidian">
+        <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-cherry/10 dark:bg-cherry/20 rounded-full blur-[120px]" />
+        <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-gold/10 dark:bg-gold/20 rounded-full blur-[120px]" />
+      </div>
+
+      <div className="glass-strong w-full max-w-md rounded-[2rem] p-8 md:p-10">
+        <div className="text-center mb-8">
+          <Link href="/" className="inline-block font-heading text-3xl font-semibold text-gradient-cherry dark:text-gradient-gold mb-4 heading-safe">
+            Ceylon Wedding
+          </Link>
+          <h1 className="heading-safe font-heading text-2xl md:text-3xl font-medium mb-2">Create Your Account</h1>
+          <p className="text-sm leading-relaxed text-obsidian/60 dark:text-ivory/60">
+            Join Ceylon Wedding as a couple planning your big day, or as a vendor.
+          </p>
+        </div>
+
+        <Suspense fallback={<SignupFormFallback />}>
+          <SignupForm />
+        </Suspense>
+
+        <p className="text-center text-sm leading-relaxed text-obsidian/60 dark:text-ivory/60 mt-6">
+          Already have an account?{' '}
+          <Link href="/login" className="text-cherry dark:text-gold font-semibold hover:underline underline-offset-4">
+            Log in
+          </Link>
+        </p>
+      </div>
+    </section>
   );
 }
