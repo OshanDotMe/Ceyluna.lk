@@ -1,15 +1,26 @@
 // File: src/app/vendors/[id]/page.tsx
 import Image from 'next/image';
+import nextDynamic from 'next/dynamic';
 import { notFound } from 'next/navigation';
 import { BadgeCheck, Star, MapPin } from 'lucide-react';
 import { getVendorById } from '@/lib/mockVendorDetail';
 import { CATEGORIES } from '@/lib/constants';
 import { createClient } from '@/lib/supabase/server';
-import PortfolioLightbox from '@/components/vendors/PortfolioLightbox';
 import QualificationsCV from '@/components/vendors/QualificationsCV';
 import ReviewSystem from '@/components/vendors/ReviewSystem';
 import WriteReviewForm from '@/components/vendors/WriteReviewForm';
 import CustomWhatsAppButton from '@/components/vendors/CustomWhatsAppButton';
+
+// Deferred: the lightbox's modal/Framer Motion code only ships to the
+// browser once this section actually renders — not part of the initial
+// page bundle every mobile visitor has to download and parse.
+const PortfolioLightbox = nextDynamic(() => import('@/components/vendors/PortfolioLightbox'), {
+  loading: () => (
+    <div className="glass rounded-3xl h-64 flex items-center justify-center">
+      <div className="w-8 h-8 border-2 border-cherry/30 dark:border-gold/30 border-t-cherry dark:border-t-gold rounded-full animate-spin" />
+    </div>
+  ),
+});
 
 export const dynamic = 'force-dynamic';
 

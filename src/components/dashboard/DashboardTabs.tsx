@@ -2,14 +2,35 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
-import { User, ImageIcon, FileText, MessageSquare } from 'lucide-react';
-import ProfileSettingsTab from './ProfileSettingsTab';
-import PortfolioManagerTab from './PortfolioManagerTab';
-import CVUploadTab from './CVUploadTab';
-import ReviewResponsesTab from './ReviewResponsesTab';
+import { User, ImageIcon, FileText, MessageSquare, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Vendor } from '@/types';
+
+// Each tab's JS chunk now loads only when that tab is actually opened —
+// PortfolioManagerTab pulls in @dnd-kit, which is otherwise dead weight
+// for a vendor who only ever touches Profile Settings.
+const ProfileSettingsTab = dynamic(() => import('./ProfileSettingsTab'), {
+  loading: () => <TabSkeleton />,
+});
+const PortfolioManagerTab = dynamic(() => import('./PortfolioManagerTab'), {
+  loading: () => <TabSkeleton />,
+});
+const CVUploadTab = dynamic(() => import('./CVUploadTab'), {
+  loading: () => <TabSkeleton />,
+});
+const ReviewResponsesTab = dynamic(() => import('./ReviewResponsesTab'), {
+  loading: () => <TabSkeleton />,
+});
+
+function TabSkeleton() {
+  return (
+    <div className="glass rounded-3xl p-12 flex items-center justify-center">
+      <Loader2 size={24} className="animate-spin text-obsidian/30 dark:text-ivory/30" />
+    </div>
+  );
+}
 
 const TABS = [
   { id: 'profile', label: 'Profile Settings', icon: User },
