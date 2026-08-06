@@ -47,6 +47,9 @@
   html.dark {
     scrollbar-color: rgba(212, 175, 55, 0.25) transparent;
   }
+  * {
+    font-display: swap;
+  }
 }
 
 @layer utilities {

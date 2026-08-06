@@ -31,6 +31,7 @@ export default function HeroSection() {
           alt="Sri Lankan wedding celebration"
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -43,50 +44,37 @@ export default function HeroSection() {
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="bg-white/45 dark:bg-obsidian/55 backdrop-blur-md p-6 sm:p-8 md:p-9 rounded-3xl border border-white/50 dark:border-white/10 shadow-2xl mb-5"
-        >
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="uppercase tracking-[0.25em] text-xs sm:text-sm text-cherry dark:text-gold font-semibold mb-3"
-          >
+        {/*
+          This card no longer has an opacity animation on mount — it renders
+          fully visible immediately in server-sent HTML. Framer Motion's
+          fade/slide entrance was directly gating LCP behind hydration; the
+          H1 inside is the measured LCP element, so it must be paintable
+          with zero JS dependency.
+        */}
+        <div className="bg-white/60 dark:bg-obsidian/65 backdrop-blur-sm sm:backdrop-blur-md p-6 sm:p-8 md:p-9 rounded-3xl border border-white/50 dark:border-white/10 shadow-2xl mb-5">
+          <p className="uppercase tracking-[0.25em] text-xs sm:text-sm text-cherry dark:text-gold font-semibold mb-3">
             Sri Lanka's Premier Wedding Directory
-          </motion.p>
+          </p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="heading-safe font-heading text-4xl sm:text-6xl md:text-7xl font-medium leading-[1.1] mb-4 text-obsidian dark:text-ivory"
-          >
+          {/* Plain <h1> — no motion wrapper, no initial opacity:0. This is
+              the LCP element and must be visible the instant HTML paints. */}
+          <h1 className="heading-safe font-heading text-4xl sm:text-6xl md:text-7xl font-medium leading-[1.1] mb-4 text-obsidian dark:text-ivory">
             Where Your{' '}
             <span className="text-gradient-cherry dark:text-gradient-gold italic font-normal">
               Forever
             </span>{' '}
             Begins
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="text-sm sm:text-base md:text-lg text-obsidian/80 dark:text-ivory/80 max-w-2xl mx-auto mb-6 leading-relaxed font-light"
-          >
-            Discover and connect with Sri Lanka's most trusted wedding vendors
+          <p className="text-sm sm:text-base md:text-lg text-obsidian/80 dark:text-ivory/80 max-w-2xl mx-auto mb-6 leading-relaxed font-light">
+            Discover and connect with Sri Lanka's most trusted wedding vendors —
             from photographers to venues, all in one elegant place.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.35 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
+          {/* Buttons keep their tap feedback via motion, but no entrance
+              fade — they're below the LCP element and this keeps the whole
+              card consistent (no partial-fade-in look) */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <motion.div whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
               <Link
                 href="/vendors"
@@ -110,16 +98,11 @@ export default function HeroSection() {
                 Join as a Vendor
               </Link>
             </motion.div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.45 }}
-          className="bg-white/80 dark:bg-obsidian/80 backdrop-blur-xl border border-white/60 dark:border-white/10 rounded-2xl md:rounded-full shadow-2xl p-3 md:p-2.5
-                     flex flex-col md:flex-row items-stretch md:items-center gap-2 max-w-3xl mx-auto"
-        >
+        <div className="bg-white/80 dark:bg-obsidian/80 backdrop-blur-xl border border-white/60 dark:border-white/10 rounded-2xl md:rounded-full shadow-2xl p-3 md:p-2.5
+                     flex flex-col md:flex-row items-stretch md:items-center gap-2 max-w-3xl mx-auto">
           <div className="flex items-center gap-2 px-4 py-3 flex-1 border-b md:border-b-0 md:border-r border-cherry/10 dark:border-gold/10">
             <LayoutGrid size={18} className="text-cherry dark:text-gold shrink-0" />
             <select
@@ -172,20 +155,15 @@ export default function HeroSection() {
           >
             Search
           </motion.button>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.55 }}
-          className="mt-5 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs md:text-sm text-obsidian/70 dark:text-ivory/70 font-medium"
-        >
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs md:text-sm text-obsidian/70 dark:text-ivory/70 font-medium">
           <span>500+ Verified Vendors</span>
           <span className="w-1.5 h-1.5 rounded-full bg-cherry dark:bg-gold" />
           <span>16 Categories</span>
           <span className="w-1.5 h-1.5 rounded-full bg-cherry dark:bg-gold" />
           <span>All 25 Districts</span>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

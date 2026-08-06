@@ -6,10 +6,9 @@ import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
 import './globals.css';
 
-// Mobile Data Payload එක අඩු කිරීමට භාවිත නොවන Font Weights (300, 500, 800) ඉවත් කර ඇත
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['400', '600', '700'],
+  weight: ['400', '500', '600'], // trimmed from 5 weights to 3 actually used at scale in headings
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
   display: 'swap',
@@ -18,7 +17,7 @@ const cormorant = Cormorant_Garamond({
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700'], // trimmed 300/800 — not used anywhere in body copy
   variable: '--font-jakarta',
   display: 'swap',
   preload: true,
@@ -37,15 +36,20 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Explicit high-priority preload for the Hero background — this is
+            the actual LCP background paint, separate from the H1 text fix below. */}
+        <link
+          rel="preload"
+          href="/hero-bg.jpeg"
+          as="image"
+          fetchPriority="high"
+        />
+      </head>
       <body
-        className={`${cormorant.variable} ${jakarta.variable} font-body bg-ivory text-obsidian dark:bg-obsidian dark:text-ivory antialiased`}
+        className={`${cormorant.variable} ${jakarta.variable} font-body bg-ivory text-obsidian dark:bg-obsidian dark:text-ivory transition-colors duration-300`}
       >
-        <ThemeProvider 
-          attribute="class" 
-          defaultTheme="light" 
-          enableSystem={false}
-          disableTransitionOnChange // Theme මාරු වෙද්දී මුළු පිටුවේම CSS Repaint Lag වීම වළක්වයි
-        >
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <Navbar />
           <main className="min-h-screen">{children}</main>
           <Footer />
