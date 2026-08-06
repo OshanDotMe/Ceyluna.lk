@@ -9,7 +9,6 @@
   }
   body {
     @apply antialiased;
-    overscroll-behavior-y: none;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading leading-snug;
@@ -21,59 +20,68 @@
     @apply bg-cherry/20 text-cherry dark:text-gold;
   }
 
-  /* Custom scrollbar — WebKit (Chrome, Edge, Safari) */
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
   }
-
   ::-webkit-scrollbar-track {
     @apply bg-ivory dark:bg-obsidian;
   }
-
   ::-webkit-scrollbar-thumb {
     @apply bg-cherry/30 dark:bg-gold/25;
     border-radius: 999px;
     border: 2px solid transparent;
     background-clip: padding-box;
   }
-
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-cherry/50 dark:bg-gold/40;
     background-clip: padding-box;
   }
-
   ::-webkit-scrollbar-corner {
     @apply bg-ivory dark:bg-obsidian;
   }
-
-  /* Custom scrollbar — Firefox */
   html {
     scrollbar-width: thin;
     scrollbar-color: rgba(122, 0, 22, 0.3) transparent;
   }
-
   html.dark {
     scrollbar-color: rgba(212, 175, 55, 0.25) transparent;
   }
 }
 
 @layer utilities {
+  /*
+    Desktop: full frosted-glass effect via backdrop-blur-xl.
+    Mobile GPUs choke when several of these are stacked and repainting
+    during scroll (fixed navbar + hero card + search bar + grid cards all
+    at once). Below 768px we drop blur intensity sharply and raise the
+    background opacity to compensate visually — the card still reads as
+    "glass," it just isn't literally frosting the pixels behind it as
+    expensively.
+  */
   .glass {
-    @apply bg-white/90 dark:bg-obsidian/90 md:bg-white/40 md:dark:bg-obsidian/40 
-           md:backdrop-blur-xl border border-white/30 dark:border-white/10 
-           shadow-lg md:shadow-2xl md:shadow-cherry/5;
+    @apply bg-white/40 dark:bg-obsidian/40 backdrop-blur-xl
+           border border-white/30 dark:border-white/10
+           shadow-2xl shadow-cherry/5;
+    /* Promotes to its own GPU layer instead of repainting on every scroll frame */
+    transform: translateZ(0);
+    will-change: transform;
   }
   .glass-strong {
-    @apply bg-white/95 dark:bg-obsidian/95 md:bg-white/70 md:dark:bg-obsidian/70 
-           md:backdrop-blur-xl border border-white/40 dark:border-white/10 
-           shadow-lg md:shadow-2xl md:shadow-cherry/10;
+    @apply bg-white/70 dark:bg-obsidian/70 backdrop-blur-xl
+           border border-white/40 dark:border-white/10
+           shadow-2xl shadow-cherry/10;
+    transform: translateZ(0);
+    will-change: transform;
   }
   .glass-subtle {
-    @apply bg-white/80 dark:bg-obsidian/80 md:bg-white/25 md:dark:bg-obsidian/30 
-           md:backdrop-blur-lg border border-white/25 dark:border-white/10 
-           shadow-md md:shadow-xl md:shadow-cherry/5;
+    @apply bg-white/25 dark:bg-obsidian/30 backdrop-blur-lg
+           border border-white/25 dark:border-white/10
+           shadow-xl shadow-cherry/5;
+    transform: translateZ(0);
+    will-change: transform;
   }
+
   .text-gradient-cherry {
     @apply bg-cherry-gradient bg-clip-text text-transparent;
   }
@@ -89,5 +97,64 @@
   }
   .heading-safe {
     @apply leading-snug pb-1;
+  }
+}
+
+/*
+  Mobile blur reduction — outside @layer so it wins the specificity fight
+  against the utility classes above without needing !important everywhere.
+  Targets real mobile viewports, not just narrow desktop windows.
+*/
+@media (max-width: 767px) {
+  .glass {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background-color: rgba(255, 255, 255, 0.62);
+  }
+  .dark .glass {
+    background-color: rgba(13, 13, 17, 0.62);
+  }
+
+  .glass-strong {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.85);
+  }
+  .dark .glass-strong {
+    background-color: rgba(13, 13, 17, 0.85);
+  }
+
+  .glass-subtle {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    background-color: rgba(255, 255, 255, 0.4);
+  }
+  .dark .glass-subtle {
+    background-color: rgba(13, 13, 17, 0.42);
+  }
+}
+
+/*
+  Hard fallback: if backdrop-filter isn't supported at all (rare, but some
+  older Android WebViews), drop to fully solid backgrounds instead of a
+  half-broken translucent-but-not-blurred look.
+*/
+@supports not (backdrop-filter: blur(1px)) {
+  .glass, .glass-strong, .glass-subtle {
+    background-color: rgb(253, 251, 247);
+  }
+  .dark .glass, .dark .glass-strong, .dark .glass-subtle {
+    background-color: rgb(13, 13, 17);
+  }
+}
+
+/*
+  Respect users who've explicitly asked their OS for reduced motion/effects —
+  also a reasonable proxy for "give me the lighter-weight experience."
+*/
+@media (prefers-reduced-motion: reduce) {
+  .glass, .glass-strong, .glass-subtle {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
   }
 }
