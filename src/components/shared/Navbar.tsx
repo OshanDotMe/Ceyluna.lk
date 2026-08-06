@@ -102,9 +102,8 @@ export default function Navbar() {
     >
       <div
         className={cn(
-          'max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between transition-all duration-300',
-          // Mobile වලදී heavy backdrop-blur වෙනුවට high opacity background භාවිත කර ඇත
-          scrolled && 'bg-white/95 dark:bg-neutral-900/95 md:glass-strong rounded-full py-2.5 shadow-md md:shadow-none'
+          'max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between transition-all duration-500',
+          scrolled && 'nav-scrolled rounded-full py-2.5'
         )}
       >
         <Link href="/" className="flex items-center gap-2.5 group shrink-0">
