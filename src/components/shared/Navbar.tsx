@@ -181,7 +181,7 @@ export default function Navbar() {
                 <Link
                   href="/dashboard"
                   className="hidden md:flex items-center justify-center w-10 h-10 rounded-full
-                             bg-white/70 dark:bg-obsidian/60 border border-white/50 dark:border-white/10
+                             bg-white/95 dark:bg-neutral-900/95 border border-neutral-200/80 dark:border-white/10
                              hover:bg-cherry/10 dark:hover:bg-gold/10 transition-colors"
                   aria-label="Vendor dashboard"
                 >
@@ -192,7 +192,7 @@ export default function Navbar() {
                 <Link
                   href="/admin"
                   className="hidden md:flex items-center justify-center w-10 h-10 rounded-full
-                             bg-white/70 dark:bg-obsidian/60 border border-white/50 dark:border-white/10
+                             bg-white/95 dark:bg-neutral-900/95 border border-neutral-200/80 dark:border-white/10
                              hover:bg-cherry/10 dark:hover:bg-gold/10 transition-colors"
                   aria-label="Admin panel"
                 >
@@ -205,7 +205,7 @@ export default function Navbar() {
                 disabled={loggingOut}
                 aria-label="Log out"
                 className="hidden md:flex items-center justify-center w-10 h-10 rounded-full
-                           bg-white/70 dark:bg-obsidian/60 border border-white/50 dark:border-white/10
+                           bg-white/95 dark:bg-neutral-900/95 border border-neutral-200/80 dark:border-white/10
                            hover:bg-cherry/10 dark:hover:bg-gold/10 transition-colors disabled:opacity-60"
               >
                 <LogOut size={16} className="text-cherry dark:text-gold" />
@@ -215,7 +215,7 @@ export default function Navbar() {
             <Link
               href="/login"
               className="hidden md:flex items-center px-4 py-2.5 rounded-full text-sm font-medium
-                         bg-white/70 dark:bg-obsidian/60 border border-white/50 dark:border-white/10
+                         bg-white/95 dark:bg-neutral-900/95 border border-neutral-200/80 dark:border-white/10
                          text-obsidian dark:text-ivory hover:bg-cherry/10 dark:hover:bg-gold/10 transition-colors whitespace-nowrap"
             >
               Log In
@@ -227,7 +227,7 @@ export default function Navbar() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="lg:hidden w-10 h-10 flex items-center justify-center rounded-full
-                       bg-white/70 dark:bg-obsidian/60 border border-white/50 dark:border-white/10 text-obsidian dark:text-ivory"
+                       bg-white/95 dark:bg-neutral-900/95 border border-neutral-200/80 dark:border-white/10 text-obsidian dark:text-ivory"
             aria-label="Toggle menu"
           >
             {mobileOpen ? <X size={18} /> : <Menu size={18} />}

@@ -19,6 +19,9 @@
   ::selection {
     @apply bg-cherry/20 text-cherry dark:text-gold;
   }
+  * {
+    font-display: swap;
+  }
 
   ::-webkit-scrollbar {
     width: 10px;
@@ -47,39 +50,35 @@
   html.dark {
     scrollbar-color: rgba(212, 175, 55, 0.25) transparent;
   }
-  * {
-    font-display: swap;
-  }
 }
 
 @layer utilities {
-  .nav-scrolled {
+  /*
+    Glassmorphism removed entirely. These three class names are kept so
+    every existing component (Navbar, dashboards, admin panel, cards,
+    forms, modals) continues to work with zero code changes — only the
+    underlying visual treatment changes, from blurred/translucent to
+    solid/semi-opaque. No backdrop-filter anywhere in this file.
+  */
+  .glass {
     @apply bg-white/95 dark:bg-neutral-900/95
-           backdrop-blur-sm
-           border-b border-neutral-200/60 dark:border-white/10
+           border border-neutral-200/80 dark:border-white/10
            shadow-sm;
   }
-  .glass {
-    @apply bg-white/40 dark:bg-obsidian/40 backdrop-blur-xl
-           border border-white/30 dark:border-white/10
-           shadow-2xl shadow-cherry/5;
-    /* Promotes to its own GPU layer instead of repainting on every scroll frame */
-    transform: translateZ(0);
-    will-change: transform;
-  }
   .glass-strong {
-    @apply bg-white/70 dark:bg-obsidian/70 backdrop-blur-xl
-           border border-white/40 dark:border-white/10
-           shadow-2xl shadow-cherry/10;
-    transform: translateZ(0);
-    will-change: transform;
+    @apply bg-white dark:bg-neutral-900
+           border border-neutral-200/80 dark:border-white/10
+           shadow-md;
   }
   .glass-subtle {
-    @apply bg-white/25 dark:bg-obsidian/30 backdrop-blur-lg
-           border border-white/25 dark:border-white/10
-           shadow-xl shadow-cherry/5;
-    transform: translateZ(0);
-    will-change: transform;
+    @apply bg-white/90 dark:bg-neutral-900/90
+           border border-neutral-200/70 dark:border-white/10
+           shadow-sm;
+  }
+  .nav-scrolled {
+    @apply bg-white/95 dark:bg-neutral-900/95
+           border-b border-neutral-200/60 dark:border-white/10
+           shadow-sm;
   }
 
   .text-gradient-cherry {
@@ -97,66 +96,5 @@
   }
   .heading-safe {
     @apply leading-snug pb-1;
-  }
-}
-
-/*
-  Mobile blur reduction — outside @layer so it wins the specificity fight
-  against the utility classes above without needing !important everywhere.
-  Targets real mobile viewports, not just narrow desktop windows.
-*/
-@media (max-width: 767px) {
-  .nav-scrolled {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background-color: rgba(255, 255, 255, 0.96);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  }
-  .dark .nav-scrolled {
-    background-color: rgba(23, 23, 23, 0.96);
-    border-bottom-color: rgba(255, 255, 255, 0.1);
-  }
-
-  .glass-strong {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    background-color: rgba(255, 255, 255, 0.85);
-  }
-  .dark .glass-strong {
-    background-color: rgba(13, 13, 17, 0.85);
-  }
-
-  .glass-subtle {
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    background-color: rgba(255, 255, 255, 0.4);
-  }
-  .dark .glass-subtle {
-    background-color: rgba(13, 13, 17, 0.42);
-  }
-}
-
-/*
-  Hard fallback: if backdrop-filter isn't supported at all (rare, but some
-  older Android WebViews), drop to fully solid backgrounds instead of a
-  half-broken translucent-but-not-blurred look.
-*/
-@supports not (backdrop-filter: blur(1px)) {
-  .glass, .glass-strong, .glass-subtle {
-    background-color: rgb(253, 251, 247);
-  }
-  .dark .glass, .dark .glass-strong, .dark .glass-subtle {
-    background-color: rgb(13, 13, 17);
-  }
-}
-
-/*
-  Respect users who've explicitly asked their OS for reduced motion/effects —
-  also a reasonable proxy for "give me the lighter-weight experience."
-*/
-@media (prefers-reduced-motion: reduce) {
-  .glass, .glass-strong, .glass-subtle {
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
   }
 }

@@ -51,7 +51,7 @@ export default function HeroSection() {
           H1 inside is the measured LCP element, so it must be paintable
           with zero JS dependency.
         */}
-        <div className="bg-white/60 dark:bg-obsidian/65 backdrop-blur-sm sm:backdrop-blur-md p-6 sm:p-8 md:p-9 rounded-3xl border border-white/50 dark:border-white/10 shadow-2xl mb-5">
+        <div className="bg-white/95 dark:bg-neutral-900/95 border border-neutral-200/80 dark:border-white/10 shadow-md p-6 sm:p-8 md:p-9 rounded-3xl mb-5">
           <p className="uppercase tracking-[0.25em] text-xs sm:text-sm text-cherry dark:text-gold font-semibold mb-3">
             Sri Lanka's Premier Wedding Directory
           </p>
@@ -101,7 +101,7 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="bg-white/80 dark:bg-obsidian/80 backdrop-blur-xl border border-white/60 dark:border-white/10 rounded-2xl md:rounded-full shadow-2xl p-3 md:p-2.5
+        <div className="bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-white/10 shadow-md rounded-2xl md:rounded-full p-3 md:p-2.5
                      flex flex-col md:flex-row items-stretch md:items-center gap-2 max-w-3xl mx-auto">
           <div className="flex items-center gap-2 px-4 py-3 flex-1 border-b md:border-b-0 md:border-r border-cherry/10 dark:border-gold/10">
             <LayoutGrid size={18} className="text-cherry dark:text-gold shrink-0" />

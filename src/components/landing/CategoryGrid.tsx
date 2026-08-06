@@ -59,9 +59,9 @@ export default function CategoryGrid() {
             transition={{ duration: 0.5, delay: (i % 6) * 0.06 }}
             className="shrink-0 w-[220px] md:w-[260px] snap-start"
           >
-            <Link
+             <Link
               href={`/vendors?category=${cat.slug}`}
-              className="group relative block h-64 rounded-3xl overflow-hidden border border-white/30 dark:border-white/10 shadow-2xl shadow-cherry/5 hover:shadow-luxury-gold transition-shadow duration-300"
+              className="group relative block h-64 rounded-3xl overflow-hidden border border-neutral-200/80 dark:border-white/10 shadow-sm hover:shadow-md transition-shadow duration-300"
             >
               {/* Crisp, unfiltered image */}
               <Image
