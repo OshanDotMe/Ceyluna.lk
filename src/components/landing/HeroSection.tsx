@@ -42,7 +42,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative flex items-center justify-center overflow-hidden pt-28 pb-14 md:pt-32 md:pb-16">
+    <section className="relative overflow-x-clip overflow-y-visible pt-28 pb-32">
       <div className="absolute inset-0 -z-20">
         <Image
           src="/hero-bg.jpeg"
