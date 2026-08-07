@@ -4,6 +4,7 @@ import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
+import TopLoader from '@/components/shared/TopLoader';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -39,19 +40,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Explicit high-priority preload for the Hero background — this is
-            the actual LCP background paint, separate from the H1 text fix below. */}
-        <link
-          rel="preload"
-          href="/hero-bg.jpeg"
-          as="image"
-          fetchPriority="high"
-        />
+        <link rel="preload" href="/hero-bg.jpeg" as="image" fetchPriority="high" />
       </head>
       <body
         className={`${cormorant.variable} ${jakarta.variable} font-body bg-ivory text-obsidian dark:bg-obsidian dark:text-ivory transition-colors duration-300`}
       >
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+          <TopLoader />
           <Navbar />
           <main className="min-h-screen">{children}</main>
           <Footer />
