@@ -1,5 +1,5 @@
 // File: src/lib/constants.ts
-import { Category, Province, CulturalTradition } from '@/types';
+import { Category, Province, CulturalTradition, EventPhotographySubcategory } from '@/types';
 import {
   Camera, Building2, ClipboardList, Sparkles, Shirt, Gem,
   Flower2, Cake, UtensilsCrossed, Music, Drum, Lightbulb,
@@ -23,7 +23,7 @@ export const CATEGORIES: Category[] = [
   { slug: 'wedding-cars', name: 'Wedding Cars & Transport', image: '/categories/wedding-cars.jpg', description: 'Arrive in timeless style.' },
   { slug: 'mehendi', name: 'Mehendi & Henna Artists', image: '/categories/mehendi.jpg', description: 'Intricate artistry for auspicious beginnings.' },
   { slug: 'honeymoon', name: 'Honeymoon Resorts', image: '/categories/honeymoon.jpg', description: 'Begin forever in paradise.' },
-  { slug: 'baby-photographers', name: 'Baby Photographers', image: '/categories/baby-photographers.jpg', description: 'Precious newborn and family portraits after the big day.' },
+  { slug: 'event-photography', name: 'Event Photography', image: '/categories/event-photography.jpg', description: 'Specialized photography for babies, food, commercial, and real estate.' },
 ];
 
 // Maps each category slug to a lucide-react icon component — used for the
@@ -46,7 +46,7 @@ export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   'wedding-cars': Car,
   mehendi: Palette,
   honeymoon: Palmtree,
-  'baby-photographers': Baby,
+  'event-photography': Baby,
 };
 
 export const CULTURAL_TRADITIONS: { value: CulturalTradition; label: string }[] = [
@@ -55,6 +55,13 @@ export const CULTURAL_TRADITIONS: { value: CulturalTradition; label: string }[] 
   { value: 'Sinhala', label: 'Sinhala Traditional' },
   { value: 'Christian', label: 'Christian Weddings' },
   { value: 'General', label: 'General / All Traditions' },
+];
+
+export const EVENT_PHOTOGRAPHY_SUBCATEGORIES: EventPhotographySubcategory[] = [
+  'Baby Photography',
+  'Food Photography',
+  'Commercial Photography',
+  'Real Estate Photography',
 ];
 
 export const PROVINCES: Province[] = [

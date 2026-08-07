@@ -99,6 +99,18 @@ export default async function VendorProfilePage({ params }: { params: { id: stri
                 ))}
               </div>
             )}
+            {vendor.category === 'event-photography' && vendor.subcategories && vendor.subcategories.length > 0 && (
+              <div className="flex flex-wrap gap-2 mt-2">
+                {vendor.subcategories.map((sub) => (
+                  <span
+                    key={sub}
+                    className="text-xs font-semibold px-2.5 py-1 rounded-full bg-cherry/10 dark:bg-gold/10 text-cherry dark:text-gold whitespace-nowrap"
+                  >
+                    {sub}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="shrink-0">

@@ -1,11 +1,15 @@
-// File: src/components/vendors/FilterSidebar.tsx
 'use client';
 
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, X, SlidersHorizontal } from 'lucide-react';
-import { CATEGORIES, PROVINCES, CULTURAL_TRADITIONS } from '@/lib/constants';
+import {
+  CATEGORIES,
+  PROVINCES,
+  CULTURAL_TRADITIONS,
+  EVENT_PHOTOGRAPHY_SUBCATEGORIES,
+} from '@/lib/constants';
 import { cn } from '@/lib/utils';
 
 export default function FilterSidebar() {
@@ -19,6 +23,7 @@ export default function FilterSidebar() {
   const [district, setDistrict] = useState(searchParams.get('district') || '');
   const [search, setSearch] = useState(searchParams.get('q') || '');
   const [tradition, setTradition] = useState(searchParams.get('tradition') || '');
+  const [subcategory, setSubcategory] = useState(searchParams.get('subcategory') || '');
 
   const [categoryOpen, setCategoryOpen] = useState(true);
   const [locationOpen, setLocationOpen] = useState(true);
@@ -35,8 +40,14 @@ export default function FilterSidebar() {
     }
   }, [province]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    if (category !== 'event-photography' && subcategory) {
+      setSubcategory('');
+    }
+  }, [category]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const applyFilters = (
-    overrides?: Partial<{ category: string; province: string; district: string; q: string; tradition: string }>
+    overrides?: Partial<{ category: string; province: string; district: string; q: string; tradition: string; subcategory: string }>
   ) => {
     const next = {
       category: overrides?.category ?? category,
@@ -44,6 +55,7 @@ export default function FilterSidebar() {
       district: overrides?.district ?? district,
       q: overrides?.q ?? search,
       tradition: overrides?.tradition ?? tradition,
+      subcategory: overrides?.subcategory ?? subcategory,
     };
     const params = new URLSearchParams();
     if (next.category) params.set('category', next.category);
@@ -51,6 +63,7 @@ export default function FilterSidebar() {
     if (next.district) params.set('district', next.district);
     if (next.q) params.set('q', next.q);
     if (next.tradition) params.set('tradition', next.tradition);
+    if (next.subcategory) params.set('subcategory', next.subcategory);
     router.push(`${pathname}?${params.toString()}`);
     setMobileOpen(false);
   };
@@ -61,11 +74,12 @@ export default function FilterSidebar() {
     setDistrict('');
     setSearch('');
     setTradition('');
+    setSubcategory('');
     router.push(pathname);
     setMobileOpen(false);
   };
 
-  const activeCount = [category, province, district, search, tradition].filter(Boolean).length;
+  const activeCount = [category, province, district, search, tradition, subcategory].filter(Boolean).length;
 
   const content = (
     <div className="space-y-6">
@@ -134,6 +148,45 @@ export default function FilterSidebar() {
           )}
         </AnimatePresence>
       </div>
+
+      {/* Photography Subcategory (Shown only when Event Photography is selected) */}
+      {category === 'event-photography' && (
+        <div>
+          <label className="text-xs font-semibold uppercase tracking-widest text-obsidian/50 dark:text-ivory/50 mb-3 block">
+            Photography Type
+          </label>
+          <div className="space-y-1">
+            <label className="flex items-center gap-2 text-sm py-1.5 cursor-pointer">
+              <input
+                type="radio"
+                name="subcategory"
+                checked={subcategory === ''}
+                onChange={() => {
+                  setSubcategory('');
+                  applyFilters({ subcategory: '' });
+                }}
+                className="accent-cherry"
+              />
+              All Types
+            </label>
+            {EVENT_PHOTOGRAPHY_SUBCATEGORIES.map((sub) => (
+              <label key={sub} className="flex items-center gap-2 text-sm py-1.5 cursor-pointer">
+                <input
+                  type="radio"
+                  name="subcategory"
+                  checked={subcategory === sub}
+                  onChange={() => {
+                    setSubcategory(sub);
+                    applyFilters({ subcategory: sub });
+                  }}
+                  className="accent-cherry"
+                />
+                {sub}
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Wedding Type / Tradition */}
       <div>

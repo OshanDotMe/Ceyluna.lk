@@ -43,7 +43,13 @@ export type CategorySlug =
   | 'wedding-cars'
   | 'mehendi'
   | 'honeymoon'
-  | 'baby-photographers';
+  | 'event-photography';
+
+export type EventPhotographySubcategory =
+  | 'Baby Photography'
+  | 'Food Photography'
+  | 'Commercial Photography'
+  | 'Real Estate Photography';
 
 export type CulturalTradition = 'Muslim' | 'Tamil' | 'Sinhala' | 'Christian' | 'General';
 
@@ -69,6 +75,7 @@ export interface Vendor {
   name: string;
   slug: string;
   category: CategorySlug;
+  subcategories?: EventPhotographySubcategory[];
   province: string;
   district: string;
   city: string;
@@ -127,6 +134,7 @@ export interface FilterState {
   district?: string;
   search?: string;
   tradition?: CulturalTradition;
+  subcategory?: EventPhotographySubcategory;
 }
 
 export interface BookmarkedVendor {

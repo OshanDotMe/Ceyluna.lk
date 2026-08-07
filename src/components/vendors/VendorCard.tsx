@@ -131,6 +131,18 @@ export default function VendorCard({ vendor, index = 0 }: { vendor: Vendor; inde
               )}
             </div>
           )}
+          {vendor.category === 'event-photography' && vendor.subcategories && vendor.subcategories.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 mb-3">
+              {vendor.subcategories.map((sub) => (
+                <span
+                  key={sub}
+                  className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-cherry/10 dark:bg-gold/10 text-cherry dark:text-gold whitespace-nowrap"
+                >
+                  {sub}
+                </span>
+              ))}
+            </div>
+          )}
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-xs text-obsidian/55 dark:text-ivory/55 truncate min-w-0">
               <MapPin size={12} className="shrink-0" />

@@ -1,9 +1,9 @@
-// File: src/app/onboarding/vendor/page.tsx
 import { redirect } from 'next/navigation';
 import { Store } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { CATEGORIES, PROVINCES } from '@/lib/constants';
 import { createVendorAction } from './actions';
+import CategoryAndSubcategoryFields from './SubcategorySelector';
 
 export default async function VendorOnboardingPage({
   searchParams,
@@ -78,26 +78,7 @@ export default async function VendorOnboardingPage({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div>
-                <label className="text-xs font-semibold uppercase tracking-widest text-obsidian/50 dark:text-ivory/50 mb-2 block">
-                  Category *
-                </label>
-                <select
-                  name="category"
-                  required
-                  defaultValue=""
-                  className="w-full px-4 py-3 rounded-xl bg-white/40 dark:bg-white/5 border border-white/50 dark:border-white/10 text-sm outline-none cursor-pointer"
-                >
-                  <option value="" disabled>
-                    Select a category
-                  </option>
-                  {CATEGORIES.map((cat) => (
-                    <option key={cat.slug} value={cat.slug}>
-                      {cat.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <CategoryAndSubcategoryFields />
 
               <div>
                 <label className="text-xs font-semibold uppercase tracking-widest text-obsidian/50 dark:text-ivory/50 mb-2 block">

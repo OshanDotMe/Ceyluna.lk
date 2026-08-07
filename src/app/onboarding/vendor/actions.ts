@@ -3,6 +3,7 @@
 
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { EventPhotographySubcategory } from '@/types';
 
 function slugify(name: string): string {
   return name
@@ -11,6 +12,13 @@ function slugify(name: string): string {
     .replace(/[^\w\s-]/g, '')
     .replace(/\s+/g, '-');
 }
+
+const VALID_SUBCATEGORIES: EventPhotographySubcategory[] = [
+  'Baby Photography',
+  'Food Photography',
+  'Commercial Photography',
+  'Real Estate Photography',
+];
 
 export async function createVendorAction(formData: FormData) {
   const supabase = await createClient();
@@ -31,6 +39,7 @@ export async function createVendorAction(formData: FormData) {
   const whatsappNumber = formData.get('whatsappNumber') as string;
   const shortDescription = formData.get('shortDescription') as string;
   const fullDescription = formData.get('fullDescription') as string;
+  const subcategoriesRaw = formData.getAll('subcategories') as string[];
 
   if (!name || !category || !province || !district || !city || !whatsappNumber) {
     redirect(
@@ -38,7 +47,16 @@ export async function createVendorAction(formData: FormData) {
     );
   }
 
-  // Prevent a vendor account from creating more than one listing
+  // Only ever persist subcategories when the vendor is actually in the
+  // Event Photography category, and only ever the four approved values —
+  // this defends against a stray form field surviving a category switch.
+  const subcategories =
+    category === 'event-photography'
+      ? subcategoriesRaw.filter((s): s is EventPhotographySubcategory =>
+          VALID_SUBCATEGORIES.includes(s as EventPhotographySubcategory)
+        )
+      : [];
+
   const { data: existing } = await supabase
     .from('vendors')
     .select('id')
@@ -57,6 +75,7 @@ export async function createVendorAction(formData: FormData) {
     name,
     slug: uniqueSlug,
     category,
+    subcategories,
     province,
     district,
     city,

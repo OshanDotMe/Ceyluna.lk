@@ -4,12 +4,13 @@
 import { useState, useRef } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Camera, Save, Loader2, ImagePlus, Heart, CheckCircle2 } from 'lucide-react';
+import { Camera, Save, Loader2, ImagePlus, Heart, CheckCircle2, Camera as CameraIcon } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
-import { CATEGORIES, PROVINCES, CULTURAL_TRADITIONS } from '@/lib/constants';
-import { Vendor, CulturalTradition } from '@/types';
+import { CATEGORIES, PROVINCES, CULTURAL_TRADITIONS, EVENT_PHOTOGRAPHY_SUBCATEGORIES } from '@/lib/constants';
+import { Vendor, CulturalTradition, EventPhotographySubcategory } from '@/types';
 import { cn } from '@/lib/utils';
 import { saveCulturalSpecializationAction } from '@/app/dashboard/culture-actions';
+import { saveSubcategoriesAction } from '@/app/dashboard/subcategory-actions';
 
 export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
   const supabase = createClient();
@@ -37,19 +38,18 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
     fullDescription: vendor.fullDescription || '',
   });
 
-  // Cultural specialization — separate save flow from the main business
-  // info form below, since it's a distinct concern with its own Server Action
-  const [traditions, setTraditions] = useState<CulturalTradition[]>(vendor.culturalSpecialization || []);
-  const [savingCulture, setSavingCulture] = useState(false);
-  const [cultureSaved, setCultureSaved] = useState(false);
-  const [cultureError, setCultureError] = useState<string | null>(null);
-
   const availableDistricts = PROVINCES.find((p) => p.name === form.province)?.districts || [];
 
   const handleChange = (field: keyof typeof form, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     setSaved(false);
   };
+
+  // Cultural specialization
+  const [traditions, setTraditions] = useState<CulturalTradition[]>(vendor.culturalSpecialization || []);
+  const [savingCulture, setSavingCulture] = useState(false);
+  const [cultureSaved, setCultureSaved] = useState(false);
+  const [cultureError, setCultureError] = useState<string | null>(null);
 
   const toggleTradition = (tradition: CulturalTradition) => {
     setTraditions((prev) =>
@@ -70,6 +70,39 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
     }
     setCultureSaved(true);
     setTimeout(() => setCultureSaved(false), 2500);
+  };
+
+  // Event Photography sub-categories — only relevant when the vendor's
+  // category is event-photography. Uses form.category (live select state)
+  // rather than vendor.category (original DB value) so this section
+  // appears/disappears immediately if the vendor changes their category
+  // in the form below, without needing to save first.
+  const [subcategories, setSubcategories] = useState<EventPhotographySubcategory[]>(
+    vendor.subcategories || []
+  );
+  const [savingSubcategories, setSavingSubcategories] = useState(false);
+  const [subcategoriesSaved, setSubcategoriesSaved] = useState(false);
+  const [subcategoriesError, setSubcategoriesError] = useState<string | null>(null);
+
+  const toggleSubcategory = (sub: EventPhotographySubcategory) => {
+    setSubcategories((prev) =>
+      prev.includes(sub) ? prev.filter((s) => s !== sub) : [...prev, sub]
+    );
+    setSubcategoriesSaved(false);
+  };
+
+  const handleSaveSubcategories = async () => {
+    setSubcategoriesError(null);
+    setSavingSubcategories(true);
+    const result = await saveSubcategoriesAction(vendor.id, subcategories);
+    setSavingSubcategories(false);
+
+    if (!result.success) {
+      setSubcategoriesError(result.error || 'Something went wrong.');
+      return;
+    }
+    setSubcategoriesSaved(true);
+    setTimeout(() => setSubcategoriesSaved(false), 2500);
   };
 
   const uploadImage = async (
@@ -141,7 +174,7 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
 
   return (
     <div className="space-y-6">
-      {/* Cover + Avatar + Logo — unchanged from before */}
+      {/* Cover + Avatar + Logo — unchanged */}
       <div className="glass rounded-3xl overflow-hidden">
         <div className="relative h-40 md:h-52 bg-cherry/10 dark:bg-gold/10">
           {coverUrl && (
@@ -245,7 +278,7 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
         </div>
       </div>
 
-      {/* Cultural Specialization — new block */}
+      {/* Cultural Specialization — unchanged */}
       <div className="glass rounded-3xl p-6 md:p-8 space-y-5">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-xl bg-cherry/10 dark:bg-gold/10 flex items-center justify-center shrink-0">
@@ -281,9 +314,7 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
           })}
         </div>
 
-        {cultureError && (
-          <p className="text-sm text-red-600 dark:text-red-400">{cultureError}</p>
-        )}
+        {cultureError && <p className="text-sm text-red-600 dark:text-red-400">{cultureError}</p>}
 
         <div className="flex items-center gap-4 pt-1">
           <motion.button
@@ -307,7 +338,74 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
         </div>
       </div>
 
-      {/* Business Information form — unchanged from before */}
+      {/* Event Photography Sub-Categories — new, conditional block.
+          Uses form.category (live) so it appears the instant the vendor
+          switches TO event-photography in the select below, even before
+          they've clicked "Save Changes" on the main form. */}
+      {form.category === 'event-photography' && (
+        <div className="glass rounded-3xl p-6 md:p-8 space-y-5">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-xl bg-cherry/10 dark:bg-gold/10 flex items-center justify-center shrink-0">
+              <CameraIcon size={18} className="text-cherry dark:text-gold" />
+            </div>
+            <div>
+              <h2 className="heading-safe font-heading text-xl font-medium">Photography Sub-Category</h2>
+              <p className="text-sm leading-relaxed text-obsidian/55 dark:text-ivory/55">
+                Select what you specialize in — shown as badges on your profile and listing card.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            {EVENT_PHOTOGRAPHY_SUBCATEGORIES.map((sub) => {
+              const isSelected = subcategories.includes(sub);
+              return (
+                <button
+                  key={sub}
+                  type="button"
+                  onClick={() => toggleSubcategory(sub)}
+                  className={cn(
+                    'flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border text-left text-sm font-medium transition-colors',
+                    isSelected
+                      ? 'bg-cherry text-white border-cherry'
+                      : 'bg-white/30 dark:bg-white/5 border-white/40 dark:border-white/10 text-obsidian/70 dark:text-ivory/70 hover:bg-white/50 dark:hover:bg-white/10'
+                  )}
+                >
+                  <span className="truncate">{sub}</span>
+                  {isSelected && <CheckCircle2 size={16} className="shrink-0" />}
+                </button>
+              );
+            })}
+          </div>
+
+          {subcategoriesError && (
+            <p className="text-sm text-red-600 dark:text-red-400">{subcategoriesError}</p>
+          )}
+
+          <div className="flex items-center gap-4 pt-1">
+            <motion.button
+              whileTap={{ scale: 0.98 }}
+              onClick={handleSaveSubcategories}
+              disabled={savingSubcategories}
+              className="flex items-center gap-2 bg-cherry hover:bg-cherry-dark disabled:opacity-60 text-white text-sm font-semibold px-6 py-3 rounded-xl transition-colors shadow-luxury"
+            >
+              {savingSubcategories ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
+              {savingSubcategories ? 'Saving...' : 'Save Sub-Category'}
+            </motion.button>
+            {subcategoriesSaved && (
+              <motion.span
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="text-sm text-green-600 dark:text-green-400 font-medium"
+              >
+                Saved successfully
+              </motion.span>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Business Information form — unchanged */}
       <div className="glass rounded-3xl p-6 md:p-8 space-y-6">
         <h2 className="heading-safe font-heading text-2xl font-medium">Business Information</h2>
 

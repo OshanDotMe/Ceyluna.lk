@@ -17,6 +17,7 @@ interface VendorsPageProps {
     district?: string;
     q?: string;
     tradition?: string;
+    subcategory?: string;
     page?: string;
   };
 }
@@ -28,6 +29,7 @@ export default async function VendorsPage({ searchParams }: VendorsPageProps) {
     district: searchParams.district,
     search: searchParams.q,
     tradition: searchParams.tradition as any,
+    subcategory: searchParams.subcategory as any,
   };
 
   const currentPage = Math.max(1, parseInt(searchParams.page || '1', 10) || 1);

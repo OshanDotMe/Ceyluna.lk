@@ -18,11 +18,11 @@ export async function getFilteredVendors(
   if (filters.search) {
     query = query.or(`name.ilike.%${filters.search}%,city.ilike.%${filters.search}%`);
   }
-  // Array-overlap: matches any vendor whose cultural_specialization array
-  // contains the selected tradition. .contains() maps to Postgres's @>
-  // operator, which the GIN index on this column makes efficient.
   if (filters.tradition) {
     query = query.contains('cultural_specialization', [filters.tradition]);
+  }
+  if (filters.subcategory) {
+    query = query.contains('subcategories', [filters.subcategory]);
   }
 
   const from = (page - 1) * pageSize;
@@ -46,6 +46,7 @@ export function mapDbVendorToVendor(row: any): Vendor {
     name: row.name || '',
     slug: row.slug || '',
     category: row.category || '',
+    subcategories: Array.isArray(row.subcategories) ? row.subcategories : [],
     province: row.province || '',
     district: row.district || '',
     city: row.city || '',
