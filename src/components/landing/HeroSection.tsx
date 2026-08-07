@@ -68,7 +68,7 @@ export default function HeroSection() {
           </h1>
 
           <p className="text-sm sm:text-base md:text-lg text-obsidian/80 dark:text-ivory/80 max-w-2xl mx-auto mb-6 leading-relaxed font-light">
-            Discover and connect with Sri Lanka's most trusted wedding vendors —
+            Discover and connect with Sri Lanka's most trusted wedding vendors
             from photographers to venues, all in one elegant place.
           </p>
 
