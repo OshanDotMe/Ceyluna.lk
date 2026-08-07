@@ -11,13 +11,12 @@ import { CATEGORIES, PROVINCES } from '@/lib/constants';
 import { Heart } from 'lucide-react';
 import { CULTURAL_TRADITIONS } from '@/lib/constants';
 
-const [tradition, setTradition] = useState('');
-
 export default function HeroSection() {
   const router = useRouter();
   const [category, setCategory] = useState('');
   const [province, setProvince] = useState('');
   const [query, setQuery] = useState('');
+  const [tradition, setTradition] = useState('');
 
   const handleSearch = () => {
     const params = new URLSearchParams();
