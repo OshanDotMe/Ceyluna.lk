@@ -8,6 +8,10 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Search, MapPin, LayoutGrid, Store } from 'lucide-react';
 import { CATEGORIES, PROVINCES } from '@/lib/constants';
+import { Heart } from 'lucide-react';
+import { CULTURAL_TRADITIONS } from '@/lib/constants';
+
+const [tradition, setTradition] = useState('');
 
 export default function HeroSection() {
   const router = useRouter();
@@ -20,6 +24,7 @@ export default function HeroSection() {
     if (category) params.set('category', category);
     if (province) params.set('province', province);
     if (query) params.set('q', query);
+    if (tradition) params.set('tradition', tradition);
     router.push(`/vendors?${params.toString()}`);
   };
 
@@ -131,6 +136,22 @@ export default function HeroSection() {
               {PROVINCES.map((p) => (
                 <option key={p.name} value={p.name} className="bg-ivory dark:bg-obsidian">
                   {p.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex items-center gap-2 px-4 py-3 flex-1 border-b md:border-b-0 md:border-r border-cherry/10 dark:border-gold/10">
+            <Heart size={18} className="text-cherry dark:text-gold shrink-0" />
+            <select
+              value={tradition}
+              onChange={(e) => setTradition(e.target.value)}
+              className="w-full bg-transparent text-sm outline-none appearance-none cursor-pointer text-obsidian dark:text-ivory truncate"
+            >
+              <option value="" className="bg-ivory dark:bg-obsidian">All Traditions</option>
+              {CULTURAL_TRADITIONS.map((t) => (
+                <option key={t.value} value={t.value} className="bg-ivory dark:bg-obsidian">
+                  {t.label}
                 </option>
               ))}
             </select>

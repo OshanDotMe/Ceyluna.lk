@@ -11,6 +11,7 @@ import ReviewSystem from '@/components/vendors/ReviewSystem';
 import WriteReviewForm from '@/components/vendors/WriteReviewForm';
 import CustomWhatsAppButton from '@/components/vendors/CustomWhatsAppButton';
 import PricingPackages from '@/components/vendors/PricingPackages';
+import CulturalBadge from '@/components/vendors/CulturalBadge';
 
 const PortfolioLightbox = nextDynamic(() => import('@/components/vendors/PortfolioLightbox'), {
   loading: () => (
@@ -89,6 +90,15 @@ export default async function VendorProfilePage({ params }: { params: { id: stri
                 {vendor.rating} ({vendor.reviewCount} reviews)
               </span>
             </div>
+
+            {/* Cultural Specialization Badges */}
+            {vendor.culturalSpecialization && vendor.culturalSpecialization.length > 0 && (
+              <div className="flex flex-wrap gap-2 mt-3">
+                {vendor.culturalSpecialization.map((tradition) => (
+                  <CulturalBadge key={tradition} tradition={tradition} size="md" />
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="shrink-0">

@@ -42,7 +42,10 @@ export type CategorySlug =
   | 'invitations'
   | 'wedding-cars'
   | 'mehendi'
-  | 'honeymoon';
+  | 'honeymoon'
+  | 'baby-photographers';
+
+export type CulturalTradition = 'Muslim' | 'Tamil' | 'Sinhala' | 'Christian' | 'General';
 
 export interface Category {
   slug: CategorySlug;
@@ -84,6 +87,7 @@ export interface Vendor {
   startingPrice?: number;
   pricingType?: PricingType;
   packages?: PricingPackage[];
+  culturalSpecialization?: CulturalTradition[];
   portfolio?: PortfolioImage[];
   qualifications?: QualificationDoc[];
   createdAt: string;
@@ -122,6 +126,7 @@ export interface FilterState {
   province?: string;
   district?: string;
   search?: string;
+  tradition?: CulturalTradition;
 }
 
 export interface BookmarkedVendor {

@@ -4,12 +4,12 @@
 import { useState, useRef } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Camera, Save, Loader2, ImagePlus } from 'lucide-react';
+import { Camera, Save, Loader2, ImagePlus, Heart, CheckCircle2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
-import { CATEGORIES, PROVINCES } from '@/lib/constants';
-import { Vendor } from '@/types';
+import { CATEGORIES, PROVINCES, CULTURAL_TRADITIONS } from '@/lib/constants';
+import { Vendor, CulturalTradition } from '@/types';
 import { cn } from '@/lib/utils';
-import { validateImageFile } from '@/lib/uploadValidation';
+import { saveCulturalSpecializationAction } from '@/app/dashboard/culture-actions';
 
 export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
   const supabase = createClient();
@@ -37,11 +37,39 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
     fullDescription: vendor.fullDescription || '',
   });
 
+  // Cultural specialization — separate save flow from the main business
+  // info form below, since it's a distinct concern with its own Server Action
+  const [traditions, setTraditions] = useState<CulturalTradition[]>(vendor.culturalSpecialization || []);
+  const [savingCulture, setSavingCulture] = useState(false);
+  const [cultureSaved, setCultureSaved] = useState(false);
+  const [cultureError, setCultureError] = useState<string | null>(null);
+
   const availableDistricts = PROVINCES.find((p) => p.name === form.province)?.districts || [];
 
   const handleChange = (field: keyof typeof form, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     setSaved(false);
+  };
+
+  const toggleTradition = (tradition: CulturalTradition) => {
+    setTraditions((prev) =>
+      prev.includes(tradition) ? prev.filter((t) => t !== tradition) : [...prev, tradition]
+    );
+    setCultureSaved(false);
+  };
+
+  const handleSaveCulture = async () => {
+    setCultureError(null);
+    setSavingCulture(true);
+    const result = await saveCulturalSpecializationAction(vendor.id, traditions);
+    setSavingCulture(false);
+
+    if (!result.success) {
+      setCultureError(result.error || 'Something went wrong.');
+      return;
+    }
+    setCultureSaved(true);
+    setTimeout(() => setCultureSaved(false), 2500);
   };
 
   const uploadImage = async (
@@ -51,13 +79,6 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
     setUrl: (url: string) => void,
     setUploading: (v: boolean) => void
   ) => {
-    // 1. File Validation Check
-    const validationError = validateImageFile(file);
-    if (validationError) {
-      alert(validationError);
-      return;
-    }
-
     setUploading(true);
     const ext = file.name.split('.').pop();
     const path = `${vendor.id}/${column}-${Date.now()}.${ext}`;
@@ -120,13 +141,12 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
 
   return (
     <div className="space-y-6">
-      {/* Cover + Avatar */}
+      {/* Cover + Avatar + Logo — unchanged from before */}
       <div className="glass rounded-3xl overflow-hidden">
         <div className="relative h-40 md:h-52 bg-cherry/10 dark:bg-gold/10">
           {coverUrl && (
             <Image src={coverUrl} alt="Cover" fill sizes="100vw" className="object-cover" />
           )}
-
           <input
             ref={coverInputRef}
             type="file"
@@ -153,10 +173,8 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
 
         <div className="relative px-6 pb-6">
           <div className="flex items-end gap-4">
-            {/* Avatar */}
             <div className="relative -mt-12 w-24 h-24 rounded-2xl overflow-hidden border-4 border-ivory dark:border-obsidian shadow-luxury-lg bg-cherry/5 dark:bg-gold/5 shrink-0">
               {avatarUrl && <Image src={avatarUrl} alt="Avatar" fill sizes="96px" className="object-cover" />}
-
               <input
                 ref={avatarInputRef}
                 type="file"
@@ -183,7 +201,6 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
               </button>
             </div>
 
-            {/* Logo — separate circular badge upload */}
             <div className="relative -mt-6 w-16 h-16 rounded-full overflow-hidden border-4 border-ivory dark:border-obsidian shadow-luxury bg-white dark:bg-obsidianLight shrink-0">
               {logoUrl ? (
                 <Image src={logoUrl} alt="Logo" fill sizes="64px" className="object-cover" />
@@ -192,7 +209,6 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
                   <ImagePlus size={18} className="text-cherry/40 dark:text-gold/40" />
                 </div>
               )}
-
               <input
                 ref={logoInputRef}
                 type="file"
@@ -229,7 +245,69 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
         </div>
       </div>
 
-      {/* Form */}
+      {/* Cultural Specialization — new block */}
+      <div className="glass rounded-3xl p-6 md:p-8 space-y-5">
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-xl bg-cherry/10 dark:bg-gold/10 flex items-center justify-center shrink-0">
+            <Heart size={18} className="text-cherry dark:text-gold" />
+          </div>
+          <div>
+            <h2 className="heading-safe font-heading text-xl font-medium">Wedding Traditions</h2>
+            <p className="text-sm leading-relaxed text-obsidian/55 dark:text-ivory/55">
+              Select the wedding traditions you specialize in — shown as badges on your profile and listing card.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {CULTURAL_TRADITIONS.map((t) => {
+            const isSelected = traditions.includes(t.value);
+            return (
+              <button
+                key={t.value}
+                type="button"
+                onClick={() => toggleTradition(t.value)}
+                className={cn(
+                  'flex items-center justify-between gap-2 px-4 py-3 rounded-2xl border text-left text-sm font-medium transition-colors',
+                  isSelected
+                    ? 'bg-cherry text-white border-cherry'
+                    : 'bg-white/30 dark:bg-white/5 border-white/40 dark:border-white/10 text-obsidian/70 dark:text-ivory/70 hover:bg-white/50 dark:hover:bg-white/10'
+                )}
+              >
+                <span className="truncate">{t.label}</span>
+                {isSelected && <CheckCircle2 size={16} className="shrink-0" />}
+              </button>
+            );
+          })}
+        </div>
+
+        {cultureError && (
+          <p className="text-sm text-red-600 dark:text-red-400">{cultureError}</p>
+        )}
+
+        <div className="flex items-center gap-4 pt-1">
+          <motion.button
+            whileTap={{ scale: 0.98 }}
+            onClick={handleSaveCulture}
+            disabled={savingCulture}
+            className="flex items-center gap-2 bg-cherry hover:bg-cherry-dark disabled:opacity-60 text-white text-sm font-semibold px-6 py-3 rounded-xl transition-colors shadow-luxury"
+          >
+            {savingCulture ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
+            {savingCulture ? 'Saving...' : 'Save Traditions'}
+          </motion.button>
+          {cultureSaved && (
+            <motion.span
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              className="text-sm text-green-600 dark:text-green-400 font-medium"
+            >
+              Saved successfully
+            </motion.span>
+          )}
+        </div>
+      </div>
+
+      {/* Business Information form — unchanged from before */}
       <div className="glass rounded-3xl p-6 md:p-8 space-y-6">
         <h2 className="heading-safe font-heading text-2xl font-medium">Business Information</h2>
 

@@ -1,6 +1,6 @@
 // File: src/lib/mockVendorDetail.ts
 import { supabase } from './supabaseClient';
-import { PortfolioImage, QualificationDoc, Review, VendorStatus, PricingType, PricingPackage } from '@/types';
+import { PortfolioImage, QualificationDoc, Review, VendorStatus, PricingType, PricingPackage, CulturalTradition } from '@/types';
 import { mapDbVendorToVendor } from './mockVendors';
 
 export interface VendorDetail {
@@ -26,6 +26,7 @@ export interface VendorDetail {
   startingPrice?: number;
   pricingType?: PricingType;
   packages?: PricingPackage[];
+  culturalSpecialization?: CulturalTradition[];
   createdAt: string;
   portfolio: PortfolioImage[];
   qualifications: QualificationDoc[];

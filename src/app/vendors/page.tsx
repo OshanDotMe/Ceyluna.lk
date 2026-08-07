@@ -16,6 +16,7 @@ interface VendorsPageProps {
     province?: string;
     district?: string;
     q?: string;
+    tradition?: string;
     page?: string;
   };
 }
@@ -26,10 +27,10 @@ export default async function VendorsPage({ searchParams }: VendorsPageProps) {
     province: searchParams.province,
     district: searchParams.district,
     search: searchParams.q,
+    tradition: searchParams.tradition as any,
   };
 
   const currentPage = Math.max(1, parseInt(searchParams.page || '1', 10) || 1);
-
   const { vendors, total } = await getFilteredVendors(filters, currentPage, PAGE_SIZE);
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
@@ -50,6 +51,7 @@ export default async function VendorsPage({ searchParams }: VendorsPageProps) {
           {total} vendor{total !== 1 ? 's' : ''} found
           {filters.province ? ` in ${filters.province} Province` : ''}
           {filters.district ? `, ${filters.district}` : ''}
+          {filters.tradition ? ` · ${filters.tradition} weddings` : ''}
         </p>
       </div>
 

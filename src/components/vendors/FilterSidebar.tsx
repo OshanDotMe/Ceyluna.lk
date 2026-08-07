@@ -5,7 +5,7 @@ import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, X, SlidersHorizontal } from 'lucide-react';
-import { CATEGORIES, PROVINCES } from '@/lib/constants';
+import { CATEGORIES, PROVINCES, CULTURAL_TRADITIONS } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 
 export default function FilterSidebar() {
@@ -18,9 +18,11 @@ export default function FilterSidebar() {
   const [province, setProvince] = useState(searchParams.get('province') || '');
   const [district, setDistrict] = useState(searchParams.get('district') || '');
   const [search, setSearch] = useState(searchParams.get('q') || '');
+  const [tradition, setTradition] = useState(searchParams.get('tradition') || '');
 
   const [categoryOpen, setCategoryOpen] = useState(true);
   const [locationOpen, setLocationOpen] = useState(true);
+  const [traditionOpen, setTraditionOpen] = useState(true);
 
   const availableDistricts = province
     ? PROVINCES.find((p) => p.name === province)?.districts || []
@@ -33,18 +35,22 @@ export default function FilterSidebar() {
     }
   }, [province]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const applyFilters = (overrides?: Partial<{ category: string; province: string; district: string; q: string }>) => {
+  const applyFilters = (
+    overrides?: Partial<{ category: string; province: string; district: string; q: string; tradition: string }>
+  ) => {
     const next = {
       category: overrides?.category ?? category,
       province: overrides?.province ?? province,
       district: overrides?.district ?? district,
       q: overrides?.q ?? search,
+      tradition: overrides?.tradition ?? tradition,
     };
     const params = new URLSearchParams();
     if (next.category) params.set('category', next.category);
     if (next.province) params.set('province', next.province);
     if (next.district) params.set('district', next.district);
     if (next.q) params.set('q', next.q);
+    if (next.tradition) params.set('tradition', next.tradition);
     router.push(`${pathname}?${params.toString()}`);
     setMobileOpen(false);
   };
@@ -54,15 +60,15 @@ export default function FilterSidebar() {
     setProvince('');
     setDistrict('');
     setSearch('');
+    setTradition('');
     router.push(pathname);
     setMobileOpen(false);
   };
 
-  const activeCount = [category, province, district, search].filter(Boolean).length;
+  const activeCount = [category, province, district, search, tradition].filter(Boolean).length;
 
   const content = (
     <div className="space-y-6">
-      {/* Search */}
       <div>
         <label className="text-xs font-semibold uppercase tracking-widest text-obsidian/50 dark:text-ivory/50 mb-2 block">
           Search
@@ -73,9 +79,7 @@ export default function FilterSidebar() {
           onChange={(e) => setSearch(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && applyFilters()}
           placeholder="City or vendor name..."
-          className="w-full px-4 py-2.5 rounded-xl bg-white/40 dark:bg-white/5
-                     border border-white/50 dark:border-white/10 text-sm outline-none
-                     focus:border-cherry/40 dark:focus:border-gold/40 transition-colors"
+          className="w-full px-4 py-2.5 rounded-xl bg-white/50 dark:bg-white/[0.06] border border-white/50 dark:border-white/10 text-sm outline-none focus:border-cherry/50 dark:focus:border-gold/50 transition-colors"
         />
       </div>
 
@@ -131,6 +135,58 @@ export default function FilterSidebar() {
         </AnimatePresence>
       </div>
 
+      {/* Wedding Type / Tradition */}
+      <div>
+        <button
+          onClick={() => setTraditionOpen(!traditionOpen)}
+          className="flex items-center justify-between w-full text-xs font-semibold uppercase tracking-widest text-obsidian/50 dark:text-ivory/50 mb-3"
+        >
+          Wedding Type / Tradition
+          <ChevronDown size={14} className={cn('transition-transform', traditionOpen && 'rotate-180')} />
+        </button>
+        <AnimatePresence>
+          {traditionOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="overflow-hidden"
+            >
+              <div className="space-y-1">
+                <label className="flex items-center gap-2 text-sm py-1.5 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="tradition"
+                    checked={tradition === ''}
+                    onChange={() => {
+                      setTradition('');
+                      applyFilters({ tradition: '' });
+                    }}
+                    className="accent-cherry"
+                  />
+                  All Traditions
+                </label>
+                {CULTURAL_TRADITIONS.map((t) => (
+                  <label key={t.value} className="flex items-center gap-2 text-sm py-1.5 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="tradition"
+                      checked={tradition === t.value}
+                      onChange={() => {
+                        setTradition(t.value);
+                        applyFilters({ tradition: t.value });
+                      }}
+                      className="accent-cherry"
+                    />
+                    {t.label}
+                  </label>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
       {/* Location */}
       <div>
         <button
@@ -154,8 +210,7 @@ export default function FilterSidebar() {
                   setProvince(e.target.value);
                   applyFilters({ province: e.target.value, district: '' });
                 }}
-                className="w-full px-4 py-2.5 rounded-xl bg-white/40 dark:bg-white/5
-                           border border-white/50 dark:border-white/10 text-sm outline-none cursor-pointer"
+                className="w-full px-4 py-2.5 rounded-xl bg-white/50 dark:bg-white/[0.06] border border-white/50 dark:border-white/10 text-sm outline-none cursor-pointer"
               >
                 <option value="">All Provinces</option>
                 {PROVINCES.map((p) => (
@@ -171,8 +226,7 @@ export default function FilterSidebar() {
                   setDistrict(e.target.value);
                   applyFilters({ district: e.target.value });
                 }}
-                className="w-full px-4 py-2.5 rounded-xl bg-white/40 dark:bg-white/5
-                           border border-white/50 dark:border-white/10 text-sm outline-none cursor-pointer"
+                className="w-full px-4 py-2.5 rounded-xl bg-white/50 dark:bg-white/[0.06] border border-white/50 dark:border-white/10 text-sm outline-none cursor-pointer"
               >
                 <option value="">All Districts</option>
                 {availableDistricts.map((d) => (
@@ -207,7 +261,6 @@ export default function FilterSidebar() {
 
   return (
     <>
-      {/* Mobile trigger */}
       <div className="lg:hidden mb-6">
         <button
           onClick={() => setMobileOpen(true)}
@@ -223,12 +276,10 @@ export default function FilterSidebar() {
         </button>
       </div>
 
-      {/* Desktop sidebar */}
       <aside className="hidden lg:block w-72 shrink-0 sticky top-24 self-start">
         <div className="glass rounded-3xl p-6">{content}</div>
       </aside>
 
-      {/* Mobile drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -248,7 +299,7 @@ export default function FilterSidebar() {
             >
               <div className="p-6">
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="font-heading text-xl font-medium">Filters</h3>
+                  <h3 className="heading-safe font-heading text-xl font-medium">Filters</h3>
                   <button onClick={() => setMobileOpen(false)}>
                     <X size={20} />
                   </button>

@@ -18,6 +18,12 @@ export async function getFilteredVendors(
   if (filters.search) {
     query = query.or(`name.ilike.%${filters.search}%,city.ilike.%${filters.search}%`);
   }
+  // Array-overlap: matches any vendor whose cultural_specialization array
+  // contains the selected tradition. .contains() maps to Postgres's @>
+  // operator, which the GIN index on this column makes efficient.
+  if (filters.tradition) {
+    query = query.contains('cultural_specialization', [filters.tradition]);
+  }
 
   const from = (page - 1) * pageSize;
   const to = from + pageSize - 1;
@@ -33,9 +39,6 @@ export async function getFilteredVendors(
 
   return { vendors: (data || []).map(mapDbVendorToVendor), total: count || 0 };
 }
-
-// File: src/lib/mockVendors.ts
-// Only mapDbVendorToVendor changes — add the three new fields
 
 export function mapDbVendorToVendor(row: any): Vendor {
   return {
@@ -66,6 +69,9 @@ export function mapDbVendorToVendor(row: any): Vendor {
           price: Number(pkg?.price) || 0,
           features: Array.isArray(pkg?.features) ? pkg.features : [],
         }))
+      : [],
+    culturalSpecialization: Array.isArray(row.cultural_specialization)
+      ? row.cultural_specialization
       : [],
     createdAt: row.created_at || new Date().toISOString(),
   };

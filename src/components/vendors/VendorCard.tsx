@@ -11,6 +11,7 @@ import { CATEGORIES } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { getFavoriteIds, toggleFavorite } from '@/lib/favorites';
 import { formatLKR } from '@/lib/constants';
+import CulturalBadge from './CulturalBadge';
 
 export default function VendorCard({ vendor, index = 0 }: { vendor: Vendor; index?: number }) {
   const [isFavorited, setIsFavorited] = useState(false);
@@ -118,6 +119,18 @@ export default function VendorCard({ vendor, index = 0 }: { vendor: Vendor; inde
           <p className="text-sm leading-relaxed text-obsidian/65 dark:text-ivory/65 mb-3 line-clamp-2">
             {vendor.shortDescription}
           </p>
+          {vendor.culturalSpecialization && vendor.culturalSpecialization.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 mb-3">
+              {vendor.culturalSpecialization.slice(0, 2).map((tradition) => (
+                <CulturalBadge key={tradition} tradition={tradition} size="sm" />
+              ))}
+              {vendor.culturalSpecialization.length > 2 && (
+                <span className="text-[10px] text-obsidian/40 dark:text-ivory/40 self-center">
+                  +{vendor.culturalSpecialization.length - 2}
+                </span>
+              )}
+            </div>
+          )}
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-xs text-obsidian/55 dark:text-ivory/55 truncate min-w-0">
               <MapPin size={12} className="shrink-0" />
