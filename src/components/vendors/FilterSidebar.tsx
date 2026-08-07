@@ -11,6 +11,7 @@ import {
   EVENT_PHOTOGRAPHY_SUBCATEGORIES,
 } from '@/lib/constants';
 import { cn } from '@/lib/utils';
+import CustomSelect from '@/components/shared/CustomSelect';
 
 export default function FilterSidebar() {
   const router = useRouter();
@@ -257,37 +258,31 @@ export default function FilterSidebar() {
               exit={{ height: 0, opacity: 0 }}
               className="overflow-hidden space-y-3"
             >
-              <select
+              <CustomSelect
                 value={province}
-                onChange={(e) => {
-                  setProvince(e.target.value);
-                  applyFilters({ province: e.target.value, district: '' });
+                onChange={(val) => {
+                  setProvince(val);
+                  applyFilters({ province: val, district: '' });
                 }}
-                className="w-full px-4 py-2.5 rounded-xl bg-white/50 dark:bg-white/[0.06] border border-white/50 dark:border-white/10 text-sm outline-none cursor-pointer"
-              >
-                <option value="">All Provinces</option>
-                {PROVINCES.map((p) => (
-                  <option key={p.name} value={p.name}>
-                    {p.name}
-                  </option>
-                ))}
-              </select>
+                options={[
+                  { value: '', label: 'All Provinces' },
+                  ...PROVINCES.map((p) => ({ value: p.name, label: p.name })),
+                ]}
+                placeholder="All Provinces"
+              />
 
-              <select
+              <CustomSelect
                 value={district}
-                onChange={(e) => {
-                  setDistrict(e.target.value);
-                  applyFilters({ district: e.target.value });
+                onChange={(val) => {
+                  setDistrict(val);
+                  applyFilters({ district: val });
                 }}
-                className="w-full px-4 py-2.5 rounded-xl bg-white/50 dark:bg-white/[0.06] border border-white/50 dark:border-white/10 text-sm outline-none cursor-pointer"
-              >
-                <option value="">All Districts</option>
-                {availableDistricts.map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </select>
+                options={[
+                  { value: '', label: 'All Districts' },
+                  ...availableDistricts.map((d) => ({ value: d, label: d })),
+                ]}
+                placeholder="All Districts"
+              />
             </motion.div>
           )}
         </AnimatePresence>

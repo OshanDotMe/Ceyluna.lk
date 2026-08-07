@@ -2,8 +2,8 @@
 'use client';
 
 import { useState } from 'react';
-import { EVENT_PHOTOGRAPHY_SUBCATEGORIES } from '@/lib/constants';
-import { CATEGORIES } from '@/lib/constants';
+import CustomSelect from '@/components/shared/CustomSelect';
+import { EVENT_PHOTOGRAPHY_SUBCATEGORIES, CATEGORIES } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 
 export default function CategoryAndSubcategoryFields() {
@@ -20,22 +20,16 @@ export default function CategoryAndSubcategoryFields() {
         <label className="text-xs font-semibold uppercase tracking-widest text-obsidian/50 dark:text-ivory/50 mb-2 block">
           Category *
         </label>
-        <select
-          name="category"
-          required
+        <CustomSelect
           value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          className="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-white/[0.06] border border-white/50 dark:border-white/10 text-sm outline-none cursor-pointer"
-        >
-          <option value="" disabled>
-            Select a category
-          </option>
-          {CATEGORIES.map((cat) => (
-            <option key={cat.slug} value={cat.slug}>
-              {cat.name}
-            </option>
-          ))}
-        </select>
+          onChange={setCategory}
+          options={CATEGORIES.map((cat) => ({ value: cat.slug, label: cat.name }))}
+          placeholder="Select a category"
+        />
+        {/* Hidden input keeps the value in the surrounding <form>'s FormData
+            for the Server Action, since CustomSelect has no native form
+            participation the way <select name="..."> does. */}
+        <input type="hidden" name="category" value={category} required />
       </div>
 
       {category === 'event-photography' && (

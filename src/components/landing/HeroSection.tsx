@@ -1,4 +1,3 @@
-// File: src/components/landing/HeroSection.tsx
 'use client';
 
 import { useState } from 'react';
@@ -6,10 +5,9 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Search, MapPin, LayoutGrid, Store } from 'lucide-react';
-import { CATEGORIES, PROVINCES } from '@/lib/constants';
-import { Heart } from 'lucide-react';
-import { CULTURAL_TRADITIONS } from '@/lib/constants';
+import { Search, MapPin, LayoutGrid, Heart, Store } from 'lucide-react';
+import { CATEGORIES, PROVINCES, CULTURAL_TRADITIONS } from '@/lib/constants';
+import CustomSelect from '@/components/shared/CustomSelect';
 
 export default function HeroSection() {
   const router = useRouter();
@@ -17,6 +15,22 @@ export default function HeroSection() {
   const [province, setProvince] = useState('');
   const [query, setQuery] = useState('');
   const [tradition, setTradition] = useState('');
+
+  // CustomSelect සඳහා options සකසා ගැනීම
+  const categoryOptions = [
+    { value: '', label: 'All Categories' },
+    ...CATEGORIES.map((cat) => ({ value: cat.slug, label: cat.name })),
+  ];
+
+  const provinceOptions = [
+    { value: '', label: 'All Provinces' },
+    ...PROVINCES.map((p) => ({ value: p.name, label: p.name })),
+  ];
+
+  const traditionOptions = [
+    { value: '', label: 'All Traditions' },
+    ...CULTURAL_TRADITIONS.map((t) => ({ value: t.value, label: t.label })),
+  ];
 
   const handleSearch = () => {
     const params = new URLSearchParams();
@@ -48,21 +62,12 @@ export default function HeroSection() {
         <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-gold/15 dark:bg-gold/25 rounded-full blur-[120px]" />
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        {/*
-          This card no longer has an opacity animation on mount — it renders
-          fully visible immediately in server-sent HTML. Framer Motion's
-          fade/slide entrance was directly gating LCP behind hydration; the
-          H1 inside is the measured LCP element, so it must be paintable
-          with zero JS dependency.
-        */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
         <div className="bg-white/95 dark:bg-neutral-900/95 border border-neutral-200/80 dark:border-white/10 shadow-md p-6 sm:p-8 md:p-9 rounded-3xl mb-5">
           <p className="uppercase tracking-[0.25em] text-xs sm:text-sm text-cherry dark:text-gold font-semibold mb-3">
             Sri Lanka's Premier Wedding Directory
           </p>
 
-          {/* Plain <h1> — no motion wrapper, no initial opacity:0. This is
-              the LCP element and must be visible the instant HTML paints. */}
           <h1 className="heading-safe font-heading text-4xl sm:text-6xl md:text-7xl font-medium leading-[1.1] mb-4 text-obsidian dark:text-ivory">
             Where Your{' '}
             <span className="text-gradient-cherry dark:text-gradient-gold italic font-normal">
@@ -76,9 +81,6 @@ export default function HeroSection() {
             from photographers to venues, all in one elegant place.
           </p>
 
-          {/* Buttons keep their tap feedback via motion, but no entrance
-              fade — they're below the LCP element and this keeps the whole
-              card consistent (no partial-fade-in look) */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <motion.div whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
               <Link
@@ -106,57 +108,44 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-white/10 shadow-md rounded-2xl md:rounded-full p-3 md:p-2.5
-                     flex flex-col md:flex-row items-stretch md:items-center gap-2 max-w-3xl mx-auto">
-          <div className="flex items-center gap-2 px-4 py-3 flex-1 border-b md:border-b-0 md:border-r border-cherry/10 dark:border-gold/10">
-            <LayoutGrid size={18} className="text-cherry dark:text-gold shrink-0" />
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="w-full bg-transparent text-sm outline-none appearance-none cursor-pointer text-obsidian dark:text-ivory truncate"
-            >
-              <option value="" className="bg-ivory dark:bg-obsidian">All Categories</option>
-              {CATEGORIES.map((cat) => (
-                <option key={cat.slug} value={cat.slug} className="bg-ivory dark:bg-obsidian">
-                  {cat.name}
-                </option>
-              ))}
-            </select>
-          </div>
+        {/* Search Bar Section */}
+        <div className="bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-white/10 shadow-lg rounded-2xl md:rounded-2xl p-3
+                     grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 max-w-5xl mx-auto items-center">
+          
+          {/* Category Select */}
+          <CustomSelect
+            value={category}
+            onChange={setCategory}
+            options={categoryOptions}
+            placeholder="All Categories"
+            icon={<LayoutGrid size={18} />}
+            className="w-full"
+          />
 
-          <div className="flex items-center gap-2 px-4 py-3 flex-1 border-b md:border-b-0 md:border-r border-cherry/10 dark:border-gold/10">
-            <MapPin size={18} className="text-cherry dark:text-gold shrink-0" />
-            <select
-              value={province}
-              onChange={(e) => setProvince(e.target.value)}
-              className="w-full bg-transparent text-sm outline-none appearance-none cursor-pointer text-obsidian dark:text-ivory truncate"
-            >
-              <option value="" className="bg-ivory dark:bg-obsidian">All Provinces</option>
-              {PROVINCES.map((p) => (
-                <option key={p.name} value={p.name} className="bg-ivory dark:bg-obsidian">
-                  {p.name}
-                </option>
-              ))}
-            </select>
-          </div>
+          {/* Province Select */}
+          <CustomSelect
+            value={province}
+            onChange={setProvince}
+            options={provinceOptions}
+            placeholder="All Provinces"
+            icon={<MapPin size={18} />}
+            className="w-full"
+          />
 
-          <div className="flex items-center gap-2 px-4 py-3 flex-1 border-b md:border-b-0 md:border-r border-cherry/10 dark:border-gold/10">
-            <Heart size={18} className="text-cherry dark:text-gold shrink-0" />
-            <select
-              value={tradition}
-              onChange={(e) => setTradition(e.target.value)}
-              className="w-full bg-transparent text-sm outline-none appearance-none cursor-pointer text-obsidian dark:text-ivory truncate"
-            >
-              <option value="" className="bg-ivory dark:bg-obsidian">All Traditions</option>
-              {CULTURAL_TRADITIONS.map((t) => (
-                <option key={t.value} value={t.value} className="bg-ivory dark:bg-obsidian">
-                  {t.label}
-                </option>
-              ))}
-            </select>
-          </div>
+          {/* Tradition Select */}
+          <CustomSelect
+            value={tradition}
+            onChange={setTradition}
+            options={traditionOptions}
+            placeholder="All Traditions"
+            icon={<Heart size={18} />}
+            className="w-full"
+          />
 
-          <div className="flex items-center gap-2 px-4 py-3 flex-1">
+          {/* Text Search Input */}
+          <div className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm
+                          bg-white/50 dark:bg-white/[0.06] border border-white/50 dark:border-white/10
+                          focus-within:border-cherry/50 dark:focus-within:border-gold/50 focus-within:ring-2 focus-within:ring-cherry/10 dark:focus-within:ring-gold/10 transition-all">
             <Search size={18} className="text-cherry dark:text-gold shrink-0" />
             <input
               type="text"
@@ -164,15 +153,16 @@ export default function HeroSection() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-              className="w-full bg-transparent text-sm outline-none text-obsidian dark:text-ivory placeholder:text-obsidian/40 dark:placeholder:text-ivory/40"
+              className="w-full bg-transparent outline-none text-obsidian dark:text-ivory placeholder:text-obsidian/40 dark:placeholder:text-ivory/40"
             />
           </div>
 
+          {/* Search Button */}
           <motion.button
             whileTap={{ scale: 0.96 }}
             onClick={handleSearch}
             className="bg-cherry hover:bg-cherry-dark text-white text-sm font-medium
-                       px-8 py-3 rounded-xl md:rounded-full transition-all duration-300 shadow-md shrink-0"
+                       px-6 py-3 rounded-xl transition-all duration-300 shadow-md h-full min-h-[46px] w-full"
           >
             Search
           </motion.button>

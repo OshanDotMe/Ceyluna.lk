@@ -1,4 +1,3 @@
-// File: src/components/dashboard/ProfileSettingsTab.tsx
 'use client';
 
 import { useState, useRef } from 'react';
@@ -11,6 +10,7 @@ import { Vendor, CulturalTradition, EventPhotographySubcategory } from '@/types'
 import { cn } from '@/lib/utils';
 import { saveCulturalSpecializationAction } from '@/app/dashboard/culture-actions';
 import { saveSubcategoriesAction } from '@/app/dashboard/subcategory-actions';
+import CustomSelect from '@/components/shared/CustomSelect';
 
 export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
   const supabase = createClient();
@@ -39,6 +39,22 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
   });
 
   const availableDistricts = PROVINCES.find((p) => p.name === form.province)?.districts || [];
+
+  // CustomSelect සඳහා options සකසා ගැනීම
+  const categoryOptions = CATEGORIES.map((cat) => ({
+    value: cat.slug,
+    label: cat.name,
+  }));
+
+  const provinceOptions = PROVINCES.map((p) => ({
+    value: p.name,
+    label: p.name,
+  }));
+
+  const districtOptions = availableDistricts.map((d) => ({
+    value: d,
+    label: d,
+  }));
 
   const handleChange = (field: keyof typeof form, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -72,11 +88,7 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
     setTimeout(() => setCultureSaved(false), 2500);
   };
 
-  // Event Photography sub-categories — only relevant when the vendor's
-  // category is event-photography. Uses form.category (live select state)
-  // rather than vendor.category (original DB value) so this section
-  // appears/disappears immediately if the vendor changes their category
-  // in the form below, without needing to save first.
+  // Event Photography sub-categories
   const [subcategories, setSubcategories] = useState<EventPhotographySubcategory[]>(
     vendor.subcategories || []
   );
@@ -174,7 +186,7 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
 
   return (
     <div className="space-y-6">
-      {/* Cover + Avatar + Logo — unchanged */}
+      {/* Cover + Avatar + Logo */}
       <div className="glass rounded-3xl overflow-hidden">
         <div className="relative h-40 md:h-52 bg-cherry/10 dark:bg-gold/10">
           {coverUrl && (
@@ -278,7 +290,7 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
         </div>
       </div>
 
-      {/* Cultural Specialization — unchanged */}
+      {/* Cultural Specialization */}
       <div className="glass rounded-3xl p-6 md:p-8 space-y-5">
         <div className="flex items-center gap-3">
           <div className="w-11 h-11 rounded-xl bg-cherry/10 dark:bg-gold/10 flex items-center justify-center shrink-0">
@@ -338,10 +350,7 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
         </div>
       </div>
 
-      {/* Event Photography Sub-Categories — new, conditional block.
-          Uses form.category (live) so it appears the instant the vendor
-          switches TO event-photography in the select below, even before
-          they've clicked "Save Changes" on the main form. */}
+      {/* Event Photography Sub-Categories */}
       {form.category === 'event-photography' && (
         <div className="glass rounded-3xl p-6 md:p-8 space-y-5">
           <div className="flex items-center gap-3">
@@ -405,7 +414,7 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
         </div>
       )}
 
-      {/* Business Information form — unchanged */}
+      {/* Business Information form */}
       <div className="glass rounded-3xl p-6 md:p-8 space-y-6">
         <h2 className="heading-safe font-heading text-2xl font-medium">Business Information</h2>
 
@@ -422,47 +431,32 @@ export default function ProfileSettingsTab({ vendor }: { vendor: Vendor }) {
 
           <div>
             <label className={labelClass}>Category</label>
-            <select
+            <CustomSelect
               value={form.category}
-              onChange={(e) => handleChange('category', e.target.value)}
-              className={cn(fieldClass, 'cursor-pointer')}
-            >
-              {CATEGORIES.map((cat) => (
-                <option key={cat.slug} value={cat.slug}>
-                  {cat.name}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => handleChange('category', val)}
+              options={categoryOptions}
+              placeholder="Select Category"
+            />
           </div>
 
           <div>
             <label className={labelClass}>Province</label>
-            <select
+            <CustomSelect
               value={form.province}
-              onChange={(e) => handleChange('province', e.target.value)}
-              className={cn(fieldClass, 'cursor-pointer')}
-            >
-              {PROVINCES.map((p) => (
-                <option key={p.name} value={p.name}>
-                  {p.name}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => handleChange('province', val)}
+              options={provinceOptions}
+              placeholder="Select Province"
+            />
           </div>
 
           <div>
             <label className={labelClass}>District</label>
-            <select
+            <CustomSelect
               value={form.district}
-              onChange={(e) => handleChange('district', e.target.value)}
-              className={cn(fieldClass, 'cursor-pointer')}
-            >
-              {availableDistricts.map((d) => (
-                <option key={d} value={d}>
-                  {d}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => handleChange('district', val)}
+              options={districtOptions}
+              placeholder="Select District"
+            />
           </div>
 
           <div>
