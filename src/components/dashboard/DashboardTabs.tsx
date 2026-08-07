@@ -4,25 +4,15 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
-import { User, ImageIcon, FileText, MessageSquare, Loader2 } from 'lucide-react';
+import { User, ImageIcon, FileText, MessageSquare, Tag, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Vendor } from '@/types';
 
-// Each tab's JS chunk now loads only when that tab is actually opened —
-// PortfolioManagerTab pulls in @dnd-kit, which is otherwise dead weight
-// for a vendor who only ever touches Profile Settings.
-const ProfileSettingsTab = dynamic(() => import('./ProfileSettingsTab'), {
-  loading: () => <TabSkeleton />,
-});
-const PortfolioManagerTab = dynamic(() => import('./PortfolioManagerTab'), {
-  loading: () => <TabSkeleton />,
-});
-const CVUploadTab = dynamic(() => import('./CVUploadTab'), {
-  loading: () => <TabSkeleton />,
-});
-const ReviewResponsesTab = dynamic(() => import('./ReviewResponsesTab'), {
-  loading: () => <TabSkeleton />,
-});
+const ProfileSettingsTab = dynamic(() => import('./ProfileSettingsTab'), { loading: () => <TabSkeleton /> });
+const PricingPackagesTab = dynamic(() => import('./PricingPackagesTab'), { loading: () => <TabSkeleton /> });
+const PortfolioManagerTab = dynamic(() => import('./PortfolioManagerTab'), { loading: () => <TabSkeleton /> });
+const CVUploadTab = dynamic(() => import('./CVUploadTab'), { loading: () => <TabSkeleton /> });
+const ReviewResponsesTab = dynamic(() => import('./ReviewResponsesTab'), { loading: () => <TabSkeleton /> });
 
 function TabSkeleton() {
   return (
@@ -34,6 +24,7 @@ function TabSkeleton() {
 
 const TABS = [
   { id: 'profile', label: 'Profile Settings', icon: User },
+  { id: 'pricing', label: 'Pricing & Packages', icon: Tag },
   { id: 'portfolio', label: 'Portfolio', icon: ImageIcon },
   { id: 'credentials', label: 'CV & Credentials', icon: FileText },
   { id: 'reviews', label: 'Reviews', icon: MessageSquare },
@@ -76,6 +67,7 @@ export default function DashboardTabs({ vendor }: { vendor: Vendor }) {
 
       <div className="flex-1 min-w-0">
         {activeTab === 'profile' && <ProfileSettingsTab vendor={vendor} />}
+        {activeTab === 'pricing' && <PricingPackagesTab vendor={vendor} />}
         {activeTab === 'portfolio' && <PortfolioManagerTab vendorId={vendor.id} />}
         {activeTab === 'credentials' && <CVUploadTab vendorId={vendor.id} />}
         {activeTab === 'reviews' && <ReviewResponsesTab vendorId={vendor.id} />}
