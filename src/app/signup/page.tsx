@@ -29,11 +29,11 @@ export default function SignupPage() {
       <div className="glass-strong w-full max-w-md rounded-[2rem] p-8 md:p-10">
         <div className="text-center mb-8">
           <Link href="/" className="inline-block font-heading text-3xl font-semibold text-gradient-cherry dark:text-gradient-gold mb-4 heading-safe">
-            Ceylon Wedding
+          Femmora Weddings
           </Link>
           <h1 className="heading-safe font-heading text-2xl md:text-3xl font-medium mb-2">Create Your Account</h1>
           <p className="text-sm leading-relaxed text-obsidian/60 dark:text-ivory/60">
-            Join Ceylon Wedding as a couple planning your big day, or as a vendor.
+            Join Femmora Weddings as a couple planning your big day, or as a vendor.
           </p>
         </div>
 

@@ -29,7 +29,7 @@ export default function VendorBanner() {
           </p>
           <h2 className="heading-safe font-heading text-3xl md:text-4xl font-medium mb-4">
             Grow Your Wedding Business{' '}
-            <span className="italic text-gradient-cherry dark:text-gradient-gold">with Ceylon Wedding</span>
+            <span className="italic text-gradient-cherry dark:text-gradient-gold">with Femmora Weddings</span>
           </h2>
           <p className="text-sm leading-relaxed text-obsidian/70 dark:text-ivory/70 mb-6 max-w-md">
             Join hundreds of Sri Lankan wedding vendors reaching engaged couples

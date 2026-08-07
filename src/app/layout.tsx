@@ -26,7 +26,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Ceylon Wedding | Sri Lanka\'s Premier Luxury Wedding Directory',
+  title: 'Femmora Weddings | Sri Lanka\'s Premier Luxury Wedding Directory',
   description:
     'Connect with Sri Lanka\'s finest wedding vendors — photographers, venues, planners, and more.',
 };

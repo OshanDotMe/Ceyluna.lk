@@ -76,11 +76,11 @@ export const WHATSAPP_MESSAGE_TEMPLATE = (
   category: string,
   city: string
 ) =>
-  `Hello ${vendorName}, I saw your profile on Ceylon Wedding and would like to inquire about ${category} in ${city}.`;
+  `Hello ${vendorName}, I saw your profile on Femmora Weddings and would like to inquire about ${category} in ${city}.`;
 
 export const SITE_CONFIG = {
-  name: 'Ceylon Wedding',
-  domain: 'ceylonwedding.lk',
+  name: 'Femmora Weddings',
+  domain: 'femmoraweddings.lk',
   tagline: 'Sri Lanka\'s Premier Luxury Wedding Directory',
 };
 

@@ -32,10 +32,10 @@ export default function WhyChooseMyWed() {
     <section className="py-16 px-6 max-w-7xl mx-auto">
       <div className="text-center mb-10">
         <p className="uppercase tracking-widest text-xs text-cherry dark:text-gold font-semibold mb-2">
-          The Ceylon Wedding Difference
+          The Femmora Weddings Difference
         </p>
         <h2 className="heading-safe font-heading text-4xl md:text-5xl font-medium">
-          Why Choose <span className="italic text-gradient-cherry dark:text-gradient-gold">Ceylon Wedding</span>
+          Why Choose <span className="italic text-gradient-cherry dark:text-gradient-gold">Femmora Weddings</span>
         </h2>
       </div>
 

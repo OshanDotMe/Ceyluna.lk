@@ -105,7 +105,7 @@ export default function Navbar() {
       >
         <Link href="/" className="flex items-center gap-2.5 group shrink-0">
           <span className="font-heading text-2xl md:text-3xl font-semibold tracking-wide text-gradient-cherry dark:text-gradient-gold heading-safe">
-            Ceylon Wedding
+            Femmora Weddings
           </span>
         </Link>
 
