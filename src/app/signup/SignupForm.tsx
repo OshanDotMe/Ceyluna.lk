@@ -101,7 +101,7 @@ export default function SignupForm() {
                 setFullName(e.target.value);
                 clearError();
               }}
-              placeholder="Amaya Perera"
+              placeholder="Your Name"
               className={fieldClass}
             />
           </div>
