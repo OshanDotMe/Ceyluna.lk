@@ -1,59 +1,73 @@
+// File: src/components/landing/HeroSection.tsx
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
-import { Search, MapPin, LayoutGrid, Heart, Store } from 'lucide-react';
-import { CATEGORIES, PROVINCES, CULTURAL_TRADITIONS } from '@/lib/constants';
-import CustomSelect from '@/components/shared/CustomSelect';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Search, MapPin, LayoutGrid, Store } from 'lucide-react';
+import { CATEGORIES, PROVINCES } from '@/lib/constants';
+
+// Five rotating hero backgrounds. Swap these for local files in /public
+// (e.g. /images/hero-1.jpg ... hero-5.jpg) once real photography is ready —
+// Unsplash URLs here as placeholders in the meantime.
+const HERO_IMAGES = [
+  '/images/hero-1.jpeg',
+  '/images/hero-1.jpeg',
+  '/images/hero-1.jpeg',
+  '/images/hero-1.jpeg',
+  '/images/hero-1.jpeg',
+];
+
+const SLIDE_DURATION_MS = 5000;
 
 export default function HeroSection() {
   const router = useRouter();
   const [category, setCategory] = useState('');
   const [province, setProvince] = useState('');
   const [query, setQuery] = useState('');
-  const [tradition, setTradition] = useState('');
+  const [activeSlide, setActiveSlide] = useState(0);
 
-  // CustomSelect සඳහා options සකසා ගැනීම
-  const categoryOptions = [
-    { value: '', label: 'All Categories' },
-    ...CATEGORIES.map((cat) => ({ value: cat.slug, label: cat.name })),
-  ];
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_IMAGES.length);
+    }, SLIDE_DURATION_MS);
 
-  const provinceOptions = [
-    { value: '', label: 'All Provinces' },
-    ...PROVINCES.map((p) => ({ value: p.name, label: p.name })),
-  ];
-
-  const traditionOptions = [
-    { value: '', label: 'All Traditions' },
-    ...CULTURAL_TRADITIONS.map((t) => ({ value: t.value, label: t.label })),
-  ];
+    return () => clearInterval(interval);
+  }, []);
 
   const handleSearch = () => {
     const params = new URLSearchParams();
     if (category) params.set('category', category);
     if (province) params.set('province', province);
     if (query) params.set('q', query);
-    if (tradition) params.set('tradition', tradition);
     router.push(`/vendors?${params.toString()}`);
   };
 
   return (
-    <section className="relative overflow-x-clip overflow-y-visible pt-28 pb-32">
-      <div className="absolute inset-0 -z-20">
-        <Image
-          src="/hero-bg.jpeg"
-          alt="Sri Lankan wedding celebration"
-          fill
-          priority
-          fetchPriority="high"
-          quality={65}
-          sizes="100vw"
-          className="object-cover object-center"
-        />
+    <section className="relative flex items-center justify-center overflow-hidden pt-28 pb-14 md:pt-32 md:pb-16">
+      <div className="absolute inset-0 -z-20 bg-obsidian">
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={activeSlide}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.2, ease: 'easeInOut' }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={HERO_IMAGES[activeSlide]}
+              alt="Sri Lankan wedding celebration"
+              fill
+              priority={activeSlide === 0}
+              fetchPriority={activeSlide === 0 ? 'high' : 'auto'}
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </motion.div>
+        </AnimatePresence>
         <div className="absolute inset-0 bg-gradient-to-b from-ivory/50 via-ivory/20 to-ivory/60 dark:from-obsidian/70 dark:via-obsidian/40 dark:to-obsidian/80" />
       </div>
 
@@ -61,9 +75,8 @@ export default function HeroSection() {
         <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-cherry/15 dark:bg-cherry/25 rounded-full blur-[120px]" />
         <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-gold/15 dark:bg-gold/25 rounded-full blur-[120px]" />
       </div>
-
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-        <div className="bg-white/95 dark:bg-neutral-900/95 border border-neutral-200/80 dark:border-white/10 shadow-md p-6 sm:p-8 md:p-9 rounded-3xl mb-5">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+        <div className="bg-white/60 dark:bg-obsidian/65 backdrop-blur-sm sm:backdrop-blur-md p-6 sm:p-8 md:p-9 rounded-3xl border border-white/50 dark:border-white/10 shadow-2xl mb-5">
           <p className="uppercase tracking-[0.25em] text-xs sm:text-sm text-cherry dark:text-gold font-semibold mb-3">
             Sri Lanka's Premier Wedding Directory
           </p>
@@ -77,7 +90,7 @@ export default function HeroSection() {
           </h1>
 
           <p className="text-sm sm:text-base md:text-lg text-obsidian/80 dark:text-ivory/80 max-w-2xl mx-auto mb-6 leading-relaxed font-light">
-            Discover and connect with Sri Lanka's most trusted wedding vendors
+            Discover and connect with Sri Lanka's most trusted wedding vendors —
             from photographers to venues, all in one elegant place.
           </p>
 
@@ -108,44 +121,41 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Search Bar Section */}
-        <div className="bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-white/10 shadow-lg rounded-2xl md:rounded-2xl p-3
-                     grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 max-w-5xl mx-auto items-center">
-          
-          {/* Category Select */}
-          <CustomSelect
-            value={category}
-            onChange={setCategory}
-            options={categoryOptions}
-            placeholder="All Categories"
-            icon={<LayoutGrid size={18} />}
-            className="w-full"
-          />
+        <div className="bg-white/95 dark:bg-neutral-900/95 border border-neutral-200/80 dark:border-white/10 shadow-md rounded-2xl md:rounded-full p-3 md:p-2.5
+                     flex flex-col md:flex-row items-stretch md:items-center gap-2 max-w-3xl mx-auto">
+          <div className="flex items-center gap-2 px-4 py-3 flex-1 border-b md:border-b-0 md:border-r border-cherry/10 dark:border-gold/10">
+            <LayoutGrid size={18} className="text-cherry dark:text-gold shrink-0" />
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="w-full bg-transparent text-sm outline-none appearance-none cursor-pointer text-obsidian dark:text-ivory truncate"
+            >
+              <option value="" className="bg-ivory dark:bg-obsidian">All Categories</option>
+              {CATEGORIES.map((cat) => (
+                <option key={cat.slug} value={cat.slug} className="bg-ivory dark:bg-obsidian">
+                  {cat.name}
+                </option>
+              ))}
+            </select>
+          </div>
 
-          {/* Province Select */}
-          <CustomSelect
-            value={province}
-            onChange={setProvince}
-            options={provinceOptions}
-            placeholder="All Provinces"
-            icon={<MapPin size={18} />}
-            className="w-full"
-          />
+          <div className="flex items-center gap-2 px-4 py-3 flex-1 border-b md:border-b-0 md:border-r border-cherry/10 dark:border-gold/10">
+            <MapPin size={18} className="text-cherry dark:text-gold shrink-0" />
+            <select
+              value={province}
+              onChange={(e) => setProvince(e.target.value)}
+              className="w-full bg-transparent text-sm outline-none appearance-none cursor-pointer text-obsidian dark:text-ivory truncate"
+            >
+              <option value="" className="bg-ivory dark:bg-obsidian">All Provinces</option>
+              {PROVINCES.map((p) => (
+                <option key={p.name} value={p.name} className="bg-ivory dark:bg-obsidian">
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </div>
 
-          {/* Tradition Select */}
-          <CustomSelect
-            value={tradition}
-            onChange={setTradition}
-            options={traditionOptions}
-            placeholder="All Traditions"
-            icon={<Heart size={18} />}
-            className="w-full"
-          />
-
-          {/* Text Search Input */}
-          <div className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm
-                          bg-white/50 dark:bg-white/[0.06] border border-white/50 dark:border-white/10
-                          focus-within:border-cherry/50 dark:focus-within:border-gold/50 focus-within:ring-2 focus-within:ring-cherry/10 dark:focus-within:ring-gold/10 transition-all">
+          <div className="flex items-center gap-2 px-4 py-3 flex-1">
             <Search size={18} className="text-cherry dark:text-gold shrink-0" />
             <input
               type="text"
@@ -153,23 +163,22 @@ export default function HeroSection() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-              className="w-full bg-transparent outline-none text-obsidian dark:text-ivory placeholder:text-obsidian/40 dark:placeholder:text-ivory/40"
+              className="w-full bg-transparent text-sm outline-none text-obsidian dark:text-ivory placeholder:text-obsidian/40 dark:placeholder:text-ivory/40"
             />
           </div>
 
-          {/* Search Button */}
           <motion.button
             whileTap={{ scale: 0.96 }}
             onClick={handleSearch}
             className="bg-cherry hover:bg-cherry-dark text-white text-sm font-medium
-                       px-6 py-3 rounded-xl transition-all duration-300 shadow-md h-full min-h-[46px] w-full"
+                       px-8 py-3 rounded-xl md:rounded-full transition-all duration-300 shadow-md shrink-0"
           >
             Search
           </motion.button>
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs md:text-sm text-obsidian/70 dark:text-ivory/70 font-medium">
-          <span>Verified Vendors</span>
+          <span>500+ Verified Vendors</span>
           <span className="w-1.5 h-1.5 rounded-full bg-cherry dark:bg-gold" />
           <span>16 Categories</span>
           <span className="w-1.5 h-1.5 rounded-full bg-cherry dark:bg-gold" />
