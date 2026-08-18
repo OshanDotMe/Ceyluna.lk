@@ -14,10 +14,10 @@ import { CATEGORIES, PROVINCES } from '@/lib/constants';
 // Unsplash URLs here as placeholders in the meantime.
 const HERO_IMAGES = [
   '/images/hero-1.jpeg',
-  '/images/hero-1.jpeg',
-  '/images/hero-1.jpeg',
-  '/images/hero-1.jpeg',
-  '/images/hero-1.jpeg',
+  '/images/hero-2.jpeg',
+  '/images/hero-3.jpeg',
+  '/images/hero-4.jpeg',
+  '/images/hero-5.jpeg',
 ];
 
 const SLIDE_DURATION_MS = 5000;
