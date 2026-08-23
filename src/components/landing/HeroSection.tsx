@@ -78,7 +78,7 @@ export default function HeroSection() {
               src={HERO_IMAGES[activeSlide]}
               alt="Sri Lankan wedding celebration"
               fill
-              quality={90}
+              quality={75}
               priority={activeSlide === 0}
               fetchPriority={activeSlide === 0 ? 'high' : 'auto'}
               sizes="100vw"
@@ -117,6 +117,7 @@ export default function HeroSection() {
             <motion.div whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
               <Link
                 href="/vendors"
+                prefetch={false}
                 className="flex items-center justify-center gap-2 bg-cherry hover:bg-cherry-dark
                            text-white text-sm font-semibold px-8 py-3.5 rounded-full
                            shadow-luxury transition-all duration-300 w-full"
@@ -128,6 +129,7 @@ export default function HeroSection() {
             <motion.div whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
               <Link
                 href="/signup?role=vendor"
+                prefetch={false}
                 className="flex items-center justify-center gap-2 bg-transparent
                            border-2 border-cherry dark:border-gold text-cherry dark:text-gold
                            hover:bg-cherry hover:text-white dark:hover:bg-gold dark:hover:text-obsidian
