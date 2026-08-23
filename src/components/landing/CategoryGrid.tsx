@@ -61,6 +61,7 @@ export default function CategoryGrid() {
           >
              <Link
               href={`/vendors?category=${cat.slug}`}
+              prefetch={false}
               className="group relative block h-64 rounded-3xl overflow-hidden border border-neutral-200/80 dark:border-white/10 shadow-sm hover:shadow-md transition-shadow duration-300"
             >
               {/* Crisp, unfiltered image */}

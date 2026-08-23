@@ -35,6 +35,7 @@ export default async function FeaturedVendors() {
         </div>
         <Link
           href="/vendors"
+          prefetch={false}
           className="flex items-center gap-1 text-sm font-semibold text-cherry dark:text-gold hover:underline underline-offset-4 whitespace-nowrap"
         >
           View All Vendors <ArrowRight size={14} />
@@ -46,6 +47,7 @@ export default async function FeaturedVendors() {
           <Link
             key={vendor.id}
             href={`/vendors/${vendor.id}`}
+            prefetch={false}
             className="glass group block rounded-3xl hover:shadow-luxury-gold hover:-translate-y-1 transition-all duration-300"
           >
             <div className="relative h-52 overflow-hidden bg-cherry/5 dark:bg-gold/5">

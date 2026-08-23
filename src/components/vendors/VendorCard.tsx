@@ -40,6 +40,7 @@ export default function VendorCard({ vendor, index = 0 }: { vendor: Vendor; inde
           past the image's bottom edge without being clipped by the card itself */}
       <Link
         href={`/vendors/${vendor.id}`}
+        prefetch={false}
         className="glass group block rounded-3xl hover:shadow-luxury-gold transition-shadow duration-300"
       >
         {/* overflow-hidden lives on the image wrapper only, so it clips the
@@ -91,10 +92,6 @@ export default function VendorCard({ vendor, index = 0 }: { vendor: Vendor; inde
             </span>
           </div>
         </div>
-
-        {/* Logo badge — now a sibling of the image wrapper, not a child of it.
-            Since the outer Link has no overflow-hidden, this can freely
-            overlap from the image into the content area below without clipping. */}
         {vendor.logoUrl && (
           <div className="relative px-5">
             <div className="absolute -top-7 right-4 w-14 h-14 rounded-full overflow-hidden border-[3px] border-white dark:border-obsidianLight shadow-luxury bg-white dark:bg-obsidianLight z-10">

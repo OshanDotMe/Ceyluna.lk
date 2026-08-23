@@ -34,7 +34,6 @@ export default function Footer() {
                 wedding artisans.
               </p>
 
-              {/* Social Media Links with Inline Clean SVGs */}
               <div className="flex gap-3">
                 <a
                   href="#"
@@ -72,6 +71,7 @@ export default function Footer() {
                   <li key={cat.slug}>
                     <Link
                       href={`/vendors?category=${cat.slug}`}
+                      prefetch={false}
                       className="text-sm leading-relaxed text-ivory/65 hover:text-gold transition-colors"
                     >
                       {cat.name}
@@ -90,6 +90,7 @@ export default function Footer() {
                   <li key={prov.name}>
                     <Link
                       href={`/vendors?province=${encodeURIComponent(prov.name)}`}
+                      prefetch={false}
                       className="text-sm leading-relaxed text-ivory/65 hover:text-gold transition-colors"
                     >
                       {prov.name} Province
@@ -125,10 +126,10 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-ivory/50">
             <p>© {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.</p>
             <div className="flex gap-5">
-              <Link href="/terms" className="hover:text-gold transition-colors">
+              <Link href="/terms" prefetch={false} className="hover:text-gold transition-colors">
                 Terms
               </Link>
-              <Link href="/privacy" className="hover:text-gold transition-colors">
+              <Link href="/privacy" prefetch={false} className="hover:text-gold transition-colors">
                 Privacy
               </Link>
             </div>
