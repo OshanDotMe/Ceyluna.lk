@@ -203,6 +203,7 @@ export default function HeroSection() {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs md:text-sm text-obsidian/70 dark:text-ivory/70 font-medium">
+          <span className="w-1.5 h-1.5 rounded-full bg-cherry dark:bg-gold" />
           <span>Verified Vendors</span>
           <span className="w-1.5 h-1.5 rounded-full bg-cherry dark:bg-gold" />
           <span>16 Categories</span>
