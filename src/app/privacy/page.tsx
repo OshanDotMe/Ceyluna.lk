@@ -32,7 +32,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="font-heading text-xl font-medium text-obsidian dark:text-ivory mb-2">5. Your Rights</h2>
-            <p>You may request access to, correction of, or deletion of your personal data by contacting us at femmoraawedding.lk.</p>
+            <p>You may request access to, correction of, or deletion of your personal data by contacting us at femmorawedding.lk.</p>
           </section>
 
           <p className="text-xs text-obsidian/45 dark:text-ivory/45 pt-4 border-t border-white/20 dark:border-white/10">
