@@ -17,7 +17,7 @@ export default function BrandLoader() {
 
       {/* Pulsing wordmark */}
       <p className="font-heading text-2xl md:text-3xl font-semibold text-gradient-cherry dark:text-gradient-gold animate-pulse heading-safe">
-        Femmora Weddings
+        Ceyluna
       </p>
       <p className="text-xs uppercase tracking-widest text-obsidian/40 dark:text-ivory/40 mt-2">
         Loading your experience
