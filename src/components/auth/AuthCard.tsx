@@ -28,10 +28,10 @@ export default function AuthCard({
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2.5 mb-4">
             <div className="relative w-11 h-11 rounded-full overflow-hidden shadow-luxury shrink-0">
-              <Image src="/logo.png" alt="Femmora Weddings" fill sizes="44px" className="object-cover" />
+              <Image src="/logo.png" alt="Ceyluna" fill sizes="44px" className="object-cover" />
             </div>
             <span className="font-heading text-2xl font-semibold text-gradient-cherry dark:text-gradient-gold heading-safe">
-            Femmora Weddings
+            Ceyluna
             </span>
           </Link>
           <h1 className="heading-safe font-heading text-2xl md:text-3xl font-medium mb-2">{title}</h1>
