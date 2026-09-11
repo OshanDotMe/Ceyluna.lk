@@ -107,7 +107,7 @@ export default function Footer() {
               <ul className="space-y-3.5 text-sm text-ivory/65">
                 <li className="flex items-center gap-2">
                   <Mail size={14} className="text-gold shrink-0" />
-                  <span className="truncate">hello@ceylonwedding.lk</span>
+                  <span className="truncate">hello@Ceyluna.lk</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Phone size={14} className="text-gold shrink-0" />
