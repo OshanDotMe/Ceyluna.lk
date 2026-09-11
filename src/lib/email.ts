@@ -16,13 +16,13 @@ export async function sendVendorStatusEmail(
   }
 
   const subjects: Record<string, string> = {
-    approved: `Great news — ${vendorName} is now live on Femmora Weddings`,
-    rejected: `Update on your Femmora Weddings listing`,
-    suspended: `Your Femmora Weddings listing has been suspended`,
+    approved: `Great news — ${vendorName} is now live on Ceyluna`,
+    rejected: `Update on your Ceyluna listing`,
+    suspended: `Your Ceyluna listing has been suspended`,
   };
 
   const bodies: Record<string, string> = {
-    approved: `<p>Hi there,</p><p><strong>${vendorName}</strong> has been approved and is now visible to couples browsing Femmora Weddings.</p><p>Log in to your dashboard to add portfolio photos, qualifications, and start receiving inquiries.</p>`,
+    approved: `<p>Hi there,</p><p><strong>${vendorName}</strong> has been approved and is now visible to couples browsing Ceyluna.</p><p>Log in to your dashboard to add portfolio photos, qualifications, and start receiving inquiries.</p>`,
     rejected: `<p>Hi there,</p><p>We've reviewed <strong>${vendorName}</strong> and it hasn't been approved at this time.</p>${reason ? `<p><strong>Reason:</strong> ${reason}</p>` : ''}<p>Log in to your dashboard to update your listing and resubmit.</p>`,
     suspended: `<p>Hi there,</p><p><strong>${vendorName}</strong> has been suspended and is no longer visible to the public.</p><p>Please contact support if you believe this was a mistake.</p>`,
   };
@@ -32,7 +32,7 @@ export async function sendVendorStatusEmail(
       from: FROM_EMAIL,
       to,
       subject: subjects[status],
-      html: `${bodies[status]}<p style="margin-top:24px;color:#888;font-size:12px;">Femmora Weddings — Sri Lanka's Premier Wedding Directory</p>`,
+      html: `${bodies[status]}<p style="margin-top:24px;color:#888;font-size:12px;">Ceyluna — Sri Lanka's Premier Wedding Directory</p>`,
     });
   } catch (err) {
     // Never let an email failure break the actual approval/rejection action
