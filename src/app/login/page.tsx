@@ -24,7 +24,7 @@ export default function LoginPage() {
       <div className="glass-strong w-full max-w-md rounded-[2rem] p-8 md:p-10">
         <div className="text-center mb-8">
           <Link href="/" className="inline-block font-heading text-3xl font-semibold text-gradient-cherry dark:text-gradient-gold mb-4 heading-safe">
-            Femmora Weddings
+            Ceyluna
           </Link>
           <h1 className="heading-safe font-heading text-2xl md:text-3xl font-medium mb-2">Welcome Back</h1>
           <p className="text-sm leading-relaxed text-obsidian/60 dark:text-ivory/60">
