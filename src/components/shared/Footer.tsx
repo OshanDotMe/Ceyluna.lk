@@ -107,11 +107,11 @@ export default function Footer() {
               <ul className="space-y-3.5 text-sm text-ivory/65">
                 <li className="flex items-center gap-2">
                   <Mail size={14} className="text-gold shrink-0" />
-                  <span className="truncate">hello@Ceyluna.lk</span>
+                  <span className="truncate">hello@ceyluna.lk</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Phone size={14} className="text-gold shrink-0" />
-                  <span className="truncate">+94 77 123 4567</span>
+                  <span className="truncate">+94 76 990 3508</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <MapPin size={14} className="text-gold shrink-0" />
