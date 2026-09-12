@@ -2,7 +2,7 @@
 import { Resend } from 'resend';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-const FROM_EMAIL = 'onboarding@resend.dev'; // must be a verified domain in Resend
+const FROM_EMAIL = 'hello@ceyluna.lk';
 
 export async function sendVendorStatusEmail(
   to: string,
