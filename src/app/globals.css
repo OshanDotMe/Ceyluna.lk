@@ -186,3 +186,17 @@ html, body {
     transform: none !important;
   }
 }
+
+/* iOS Touch & Opacity Fix */
+@layer base {
+  html, body {
+    overflow-x: hidden !important;
+    touch-action: manipulation;
+  }
+
+  /* Safe fallback for invisible components */
+  [style*="opacity:0"],
+  [style*="opacity: 0"] {
+    opacity: 1 !important;
+  }
+}

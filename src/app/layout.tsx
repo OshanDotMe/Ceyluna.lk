@@ -6,7 +6,6 @@ import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
 import TopLoader from '@/components/shared/TopLoader';
 import './globals.css';
-import { MotionConfig } from 'framer-motion';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -33,20 +32,22 @@ export const metadata: Metadata = {
     'Connect with Sri Lanka\'s finest wedding vendors — photographers, venues, planners, and more.',
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
-        <script dangerouslySetInnerHTML={{ __html: 'eruda.init();' }} />
-      </head>
-      <body className="...">
-        {/* <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}> */}
-          {/* <TopLoader /> */}
+      <body
+        className={`${cormorant.variable} ${jakarta.variable} font-body bg-ivory text-obsidian dark:bg-obsidian dark:text-ivory transition-colors duration-300`}
+      >
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+          <TopLoader />
           <Navbar />
-          <main className="min-h-screen">{children}</main>
+          <main className="min-h-screen overflow-x-hidden">{children}</main>
           <Footer />
-        {/* </ThemeProvider> */}
+        </ThemeProvider>
       </body>
     </html>
   );
