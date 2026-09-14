@@ -1,5 +1,5 @@
 // src/app/layout.tsx
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
 import Navbar from '@/components/shared/Navbar';
@@ -27,9 +27,16 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Ceyluna | Sri Lanka\'s Premier Luxury Wedding Directory',
+  title: "Ceyluna | Sri Lanka's Premier Luxury Wedding Directory",
   description:
-    'Connect with Sri Lanka\'s finest wedding vendors — photographers, venues, planners, and more.',
+    "Connect with Sri Lanka's finest wedding vendors — photographers, venues, planners, and more.",
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({
@@ -40,12 +47,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${cormorant.variable} ${jakarta.variable} font-body bg-ivory text-obsidian dark:bg-obsidian dark:text-ivory transition-colors duration-300`}
+        className={`${cormorant.variable} ${jakarta.variable} font-body bg-ivory text-obsidian dark:bg-obsidian dark:text-ivory transition-colors duration-300 flex min-h-[100dvh] flex-col`}
       >
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <TopLoader />
           <Navbar />
-          <main className="min-h-screen overflow-x-hidden">{children}</main>
+          <main className="flex-1 w-full">{children}</main>
           <Footer />
         </ThemeProvider>
       </body>

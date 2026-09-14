@@ -6,21 +6,38 @@
 @layer base {
   * {
     @apply border-cherry/10;
+    font-display: swap;
   }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(122, 0, 22, 0.3) transparent;
+  }
+
+  html.dark {
+    scrollbar-color: rgba(212, 175, 55, 0.25) transparent;
+  }
+
   body {
     @apply antialiased;
+    min-height: 100dvh;
+    min-height: -webkit-fill-available;
+    overflow-x: hidden;
+    touch-action: manipulation;
   }
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading leading-snug;
   }
+
   p {
     @apply leading-relaxed;
   }
+
   ::selection {
     @apply bg-cherry/20 text-cherry dark:text-gold;
-  }
-  * {
-    font-display: swap;
   }
 
   ::-webkit-scrollbar {
@@ -43,18 +60,9 @@
   ::-webkit-scrollbar-corner {
     @apply bg-ivory dark:bg-obsidian;
   }
-  html {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(122, 0, 22, 0.3) transparent;
-  }
-  html.dark {
-    scrollbar-color: rgba(212, 175, 55, 0.25) transparent;
-  }
 }
 
 @layer utilities {
-  /* File: src/app/globals.css — add to @layer utilities */
-
   .select-scrollbar::-webkit-scrollbar {
     width: 6px;
   }
@@ -65,12 +73,9 @@
     @apply bg-cherry/25 dark:bg-gold/25;
     border-radius: 999px;
   }
+
   /*
-    Glassmorphism removed entirely. These three class names are kept so
-    every existing component (Navbar, dashboards, admin panel, cards,
-    forms, modals) continues to work with zero code changes — only the
-    underlying visual treatment changes, from blurred/translucent to
-    solid/semi-opaque. No backdrop-filter anywhere in this file.
+    Glassmorphism surface styles preserved 100%
   */
   .glass {
     @apply bg-white/95 dark:bg-neutral-900/95
@@ -110,13 +115,6 @@
     @apply leading-snug pb-1;
   }
 
-  /*
-    Shimmer skeleton — a soft sweeping highlight across a solid block,
-    used for content placeholders (vendor cards, dashboard panels) while
-    Server Components fetch data. Built on the same solid/opaque surface
-    tokens as the rest of the site (no blur), just with a moving gradient
-    overlay for the shimmer motion.
-  */
   .skeleton {
     @apply relative overflow-hidden bg-white/95 dark:bg-neutral-900/95
            border border-neutral-200/80 dark:border-white/10;
@@ -144,7 +142,6 @@
   }
 }
 
-
 @keyframes shimmer {
   100% {
     transform: translateX(100%);
@@ -157,46 +154,17 @@
   }
 }
 
-/* iOS Safari WebKit Layer Eviction & White Screen Fix */
+/* iOS Safari Mobile Hardware Optimization */
 @media (max-width: 768px) {
-  /* Dynamic blur effects නිසා Mobile GPU එක Crash වීම වැළැක්වීම */
-  *, ::before, ::after {
+  /* Prevent backdrop filter GPU memory leaks */
+  .glass, .glass-strong, .glass-subtle, .nav-scrolled {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
 
-  /* Browser එකට DOM elements Forcefully render කරවීම */
-  main, section, div {
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-  }
-}
-
-/* Dynamic height issue fix for mobile safari URL bar */
-html, body {
-  min-height: 100dvh;
-  overflow-x: hidden;
-}
-
-/* Framer Motion Hydration Fallback Fix */
-@layer base {
-  [style*="opacity:0"],
-  [style*="opacity: 0"] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
-
-/* iOS Touch & Opacity Fix */
-@layer base {
-  html, body {
-    overflow-x: hidden !important;
-    touch-action: manipulation;
-  }
-
-  /* Safe fallback for invisible components */
-  [style*="opacity:0"],
-  [style*="opacity: 0"] {
-    opacity: 1 !important;
+  /* Single safe hardware compositing layer for the main container */
+  main {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
   }
 }

@@ -9,7 +9,7 @@ import TrustBadges from '@/components/landing/TrustBadges';
 
 export default function HomePage() {
   return (
-    <>
+    <div className="w-full flex flex-col min-w-0 overflow-x-hidden">
       <HeroSection />
       <CategoryGrid />
       <FeaturedVendors />
@@ -17,6 +17,6 @@ export default function HomePage() {
       <WhyChooseMyWed />
       <VendorBanner />
       <TrustBadges />
-    </>
+    </div>
   );
 }
