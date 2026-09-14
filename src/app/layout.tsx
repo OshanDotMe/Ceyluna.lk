@@ -33,27 +33,20 @@ export const metadata: Metadata = {
     'Connect with Sri Lanka\'s finest wedding vendors — photographers, venues, planners, and more.',
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
         <script dangerouslySetInnerHTML={{ __html: 'eruda.init();' }} />
       </head>
-      <body
-        className={`${cormorant.variable} ${jakarta.variable} font-body bg-ivory text-obsidian dark:bg-obsidian dark:text-ivory transition-colors duration-300`}
-      >
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-          <MotionConfig reducedMotion="always">
-            <TopLoader />
-            <Navbar />
-            <main className="min-h-screen">{children}</main>
-            <Footer />
-          </MotionConfig>
-        </ThemeProvider>
+      <body className="...">
+        {/* <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}> */}
+          {/* <TopLoader /> */}
+          <Navbar />
+          <main className="min-h-screen">{children}</main>
+          <Footer />
+        {/* </ThemeProvider> */}
       </body>
     </html>
   );
