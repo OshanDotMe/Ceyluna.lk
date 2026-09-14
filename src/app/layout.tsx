@@ -40,7 +40,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/hero-bg.jpeg" as="image" fetchPriority="high" />
+        <link rel="preload" href="" as="image" fetchPriority="high" />
       </head>
       <body
         className={`${cormorant.variable} ${jakarta.variable} font-body bg-ivory text-obsidian dark:bg-obsidian dark:text-ivory transition-colors duration-300`}
