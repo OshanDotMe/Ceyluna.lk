@@ -10,15 +10,17 @@ export default function Footer() {
   const featuredProvinces = PROVINCES.slice(0, 6);
 
   return (
-    <footer className="relative pt-16 pb-8 mt-24 overflow-hidden">
+    <footer className="relative pt-16 pb-8 mt-24 overflow-hidden transform-gpu">
       <div className="absolute inset-0 -z-10 bg-obsidian" />
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 left-1/4 w-[400px] h-[400px] bg-cherry/20 rounded-full blur-[120px]" />
-        <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-gold/15 rounded-full blur-[120px]" />
+      
+      {/* Hardware-accelerated background ambient glow for WebKit */}
+      <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none transform-gpu">
+        <div className="absolute top-0 left-1/4 w-[280px] sm:w-[400px] h-[280px] sm:h-[400px] bg-cherry/20 rounded-full blur-[60px] sm:blur-[90px] transform-gpu" />
+        <div className="absolute bottom-0 right-1/4 w-[280px] sm:w-[400px] h-[280px] sm:h-[400px] bg-gold/15 rounded-full blur-[60px] sm:blur-[90px] transform-gpu" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6">
-        <div className="bg-white/[0.06] backdrop-blur-xl border border-white/10 shadow-2xl rounded-[2rem] p-8 md:p-10 mb-8">
+        <div className="bg-white/[0.06] border border-white/10 shadow-2xl rounded-[2rem] p-8 md:p-10 mb-8 transform-gpu">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
             <div className="md:col-span-1">
               <div className="flex items-center gap-2.5 mb-3">

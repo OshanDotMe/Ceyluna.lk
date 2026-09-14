@@ -29,9 +29,20 @@ export default function Navbar() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const isScrolled = window.scrollY > 20;
+          setScrolled((prev) => (prev !== isScrolled ? isScrolled : prev));
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
     onScroll();
-    window.addEventListener('scroll', onScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -84,13 +95,13 @@ export default function Navbar() {
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+        'fixed top-0 left-0 right-0 z-50 transition-all duration-300 transform-gpu',
         scrolled ? 'py-3' : 'py-6'
       )}
     >
       <div
         className={cn(
-          'max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between transition-all duration-300',
+          'max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between transition-all duration-300 transform-gpu',
           scrolled && 'nav-scrolled rounded-full py-2.5'
         )}
       >
@@ -112,11 +123,11 @@ export default function Navbar() {
             <AnimatePresence>
               {categoriesOpen && (
                 <motion.div
-                  initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 10, scale: 0.98 }}
-                  transition={{ duration: 0.2 }}
-                  className="glass-strong absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[580px] rounded-3xl p-4 grid grid-cols-2 gap-1"
+                  exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                  transition={{ duration: 0.15, ease: 'easeOut' }}
+                  className="glass-strong absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[580px] rounded-3xl p-4 grid grid-cols-2 gap-1 transform-gpu"
                 >
                   {CATEGORIES.map((cat) => (
                     <Link
@@ -149,8 +160,8 @@ export default function Navbar() {
               {pathname === link.href && (
                 <motion.span
                   layoutId="nav-active-glow"
-                  className="absolute inset-0 -z-10 rounded-full bg-cherry/8 dark:bg-gold/10 ring-1 ring-cherry/15 dark:ring-gold/20"
-                  transition={{ type: 'spring', duration: 0.5 }}
+                  className="absolute inset-0 -z-10 rounded-full bg-cherry/8 dark:bg-gold/10 ring-1 ring-cherry/15 dark:ring-gold/20 transform-gpu"
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}
             </Link>
@@ -235,11 +246,11 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="nav-scrolled lg:hidden mt-3 mx-4 rounded-3xl overflow-hidden"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="nav-scrolled lg:hidden mt-3 mx-4 rounded-3xl overflow-hidden transform-gpu"
           >
             <div className="flex flex-col p-4 gap-1 max-h-[70vh] overflow-y-auto scrollbar-hide">
               <p className="px-3.5 pt-2 pb-1.5 text-xs uppercase tracking-widest text-cherry/50 dark:text-gold/50">

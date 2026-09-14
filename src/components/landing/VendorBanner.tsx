@@ -18,9 +18,9 @@ export default function VendorBanner() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
-        transition={{ duration: 0.6 }}
-        className="glass-strong rounded-[2.5rem] overflow-x-hidden grid grid-cols-1 lg:grid-cols-2 items-stretch"
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="bg-white/95 dark:bg-neutral-900/95 border border-neutral-200/80 dark:border-white/10 rounded-[2.5rem] overflow-hidden grid grid-cols-1 lg:grid-cols-2 items-stretch shadow-sm transform-gpu"
       >
         {/* Left: copy */}
         <div className="p-8 md:p-12 flex flex-col justify-center">
@@ -47,10 +47,10 @@ export default function VendorBanner() {
             ))}
           </ul>
 
-          <motion.div whileTap={{ scale: 0.97 }} className="w-fit" viewport={{ once: true }}>
+          <motion.div whileTap={{ scale: 0.97 }} className="w-fit">
             <Link
               href="/signup?role=vendor"
-              className="flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-semibold text-sm px-7 py-3.5 rounded-full shadow-luxury-gold transition-colors"
+              className="flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-semibold text-sm px-7 py-3.5 rounded-full shadow-luxury-gold transition-colors transform-gpu"
             >
               Register as Vendor
               <ArrowRight size={16} />
@@ -59,15 +59,15 @@ export default function VendorBanner() {
         </div>
 
         {/* Right: image */}
-        <div className="relative min-h-[280px] lg:min-h-full">
+        <div className="relative min-h-[280px] lg:min-h-full overflow-hidden">
           <Image
             src="/hero-bg.jpeg"
             alt="Sri Lankan wedding vendor at work"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
+            className="object-cover transform-gpu"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-obsidian/40 via-transparent to-transparent lg:bg-gradient-to-l lg:from-obsidian/20 lg:via-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-obsidian/40 via-transparent to-transparent lg:bg-gradient-to-l lg:from-obsidian/20 lg:via-transparent pointer-events-none" />
         </div>
       </motion.div>
     </section>

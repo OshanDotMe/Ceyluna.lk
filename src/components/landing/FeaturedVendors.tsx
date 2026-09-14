@@ -48,31 +48,31 @@ export default async function FeaturedVendors() {
             key={vendor.id}
             href={`/vendors/${vendor.id}`}
             prefetch={false}
-            className="glass group block rounded-3xl hover:shadow-luxury-gold hover:-translate-y-1 transition-all duration-300"
+            className="bg-white/90 dark:bg-neutral-900/90 border border-neutral-200/80 dark:border-white/10 rounded-3xl hover:shadow-luxury-gold hover:-translate-y-1 transition-transform transition-shadow duration-300 transform-gpu block group"
           >
-            <div className="relative h-52 overflow-hidden bg-cherry/5 dark:bg-gold/5">
-          {vendor.coverPhoto ? (
-            <Image
-              src={vendor.coverPhoto}
-              alt={vendor.name}
-              fill
-              sizes="(max-width: 768px) 100vw, 33vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center">
-              <span className="font-heading text-3xl text-cherry/20 dark:text-gold/20">
-                {vendor.name.charAt(0)}
-              </span>
-            </div>
-          )}
+            <div className="relative h-52 overflow-hidden rounded-t-3xl bg-cherry/5 dark:bg-gold/5">
+              {vendor.coverPhoto ? (
+                <Image
+                  src={vendor.coverPhoto}
+                  alt={vendor.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105 transform-gpu"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <span className="font-heading text-3xl text-cherry/20 dark:text-gold/20">
+                    {vendor.name.charAt(0)}
+                  </span>
+                </div>
+              )}
               {vendor.verified && (
-                <div className="absolute top-3 left-3 flex items-center gap-1 bg-white/85 dark:bg-obsidian/75 backdrop-blur-md border border-white/50 dark:border-white/10 px-2.5 py-1 rounded-full text-xs font-semibold text-cherry dark:text-gold whitespace-nowrap">
+                <div className="absolute top-3 left-3 flex items-center gap-1 bg-white/95 dark:bg-obsidian/90 border border-white/50 dark:border-white/10 px-2.5 py-1 rounded-full text-xs font-semibold text-cherry dark:text-gold whitespace-nowrap shadow-sm">
                   <BadgeCheck size={13} className="shrink-0" />
                   Verified
                 </div>
               )}
-              <div className="absolute top-3 right-3 flex items-center gap-1 bg-gold/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold text-white whitespace-nowrap">
+              <div className="absolute top-3 right-3 flex items-center gap-1 bg-gold/95 px-2.5 py-1 rounded-full text-xs font-semibold text-white whitespace-nowrap shadow-sm">
                 ✦ Featured
               </div>
             </div>

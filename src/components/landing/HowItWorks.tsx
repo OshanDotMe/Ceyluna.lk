@@ -38,9 +38,10 @@ const STEPS = [
 export default function HowItWorks() {
   return (
     <section className="relative py-16 px-6 overflow-hidden">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-10 left-1/4 w-[400px] h-[400px] bg-cherry/10 dark:bg-cherry/15 rounded-full blur-[100px]" />
-        <div className="absolute bottom-10 right-1/4 w-[400px] h-[400px] bg-gold/10 dark:bg-gold/15 rounded-full blur-[100px]" />
+      {/* Decorative Glow Elements */}
+      <div className="absolute inset-0 -z-10 pointer-events-none">
+        <div className="absolute top-10 left-1/4 w-[400px] h-[400px] bg-cherry/10 dark:bg-cherry/15 rounded-full blur-[100px] transform-gpu" />
+        <div className="absolute bottom-10 right-1/4 w-[400px] h-[400px] bg-gold/10 dark:bg-gold/15 rounded-full blur-[100px] transform-gpu" />
       </div>
 
       <div className="max-w-6xl mx-auto">
@@ -60,13 +61,13 @@ export default function HowItWorks() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               whileHover={{ y: -6 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="glass relative rounded-3xl p-6 overflow-hidden transition-shadow hover:shadow-luxury-gold"
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.08 }}
+              className="bg-white/90 dark:bg-neutral-900/90 border border-neutral-200/80 dark:border-white/10 relative rounded-3xl p-6 overflow-hidden shadow-sm hover:shadow-luxury-gold transition-shadow duration-300 transform-gpu"
             >
-              {/* Numbered glass badge */}
+              {/* Numbered icon badge */}
               <div className="flex items-center justify-between mb-5">
-                <div className="w-14 h-14 rounded-2xl bg-white/50 dark:bg-white/[0.06] backdrop-blur-md border border-white/50 dark:border-white/10 flex items-center justify-center">
+                <div className="w-14 h-14 rounded-2xl bg-cherry/5 dark:bg-white/[0.06] border border-cherry/10 dark:border-white/10 flex items-center justify-center">
                   <step.icon size={22} className="text-cherry dark:text-gold" />
                 </div>
                 <span className="font-heading text-3xl font-light text-cherry/20 dark:text-gold/25">
@@ -79,9 +80,9 @@ export default function HowItWorks() {
                 {step.description}
               </p>
 
-              {/* Connector line for desktop, between steps */}
+              {/* Connector line for desktop */}
               {i < STEPS.length - 1 && (
-                <div className="hidden lg:block absolute top-1/2 -right-3 w-6 h-px bg-cherry/20 dark:bg-gold/25" />
+                <div className="hidden lg:block absolute top-1/2 -right-3 w-6 h-px bg-cherry/20 dark:bg-gold/25 pointer-events-none" />
               )}
             </motion.div>
           ))}

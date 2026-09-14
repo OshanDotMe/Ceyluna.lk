@@ -31,14 +31,14 @@ export default function CategoryGrid() {
           <button
             onClick={() => scrollBy(-320)}
             aria-label="Scroll left"
-            className="glass w-11 h-11 rounded-full flex items-center justify-center hover:bg-cherry/10 dark:hover:bg-gold/10 transition-colors"
+            className="w-11 h-11 rounded-full flex items-center justify-center bg-white/80 dark:bg-neutral-800/80 border border-neutral-200 dark:border-white/10 hover:bg-cherry/10 dark:hover:bg-gold/10 transition-colors"
           >
             <ChevronLeft size={18} />
           </button>
           <button
             onClick={() => scrollBy(320)}
             aria-label="Scroll right"
-            className="glass w-11 h-11 rounded-full flex items-center justify-center hover:bg-cherry/10 dark:hover:bg-gold/10 transition-colors"
+            className="w-11 h-11 rounded-full flex items-center justify-center bg-white/80 dark:bg-neutral-800/80 border border-neutral-200 dark:border-white/10 hover:bg-cherry/10 dark:hover:bg-gold/10 transition-colors"
           >
             <ChevronRight size={18} />
           </button>
@@ -52,14 +52,14 @@ export default function CategoryGrid() {
         {CATEGORIES.map((cat, i) => (
           <motion.div
             key={cat.slug}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            whileTap={{ scale: 0.97 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.5, delay: (i % 6) * 0.06 }}
-            className="shrink-0 w-[220px] md:w-[260px] snap-start"
+            whileTap={{ scale: 0.98 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: (i % 6) * 0.05 }}
+            className="shrink-0 w-[220px] md:w-[260px] snap-start transform-gpu"
           >
-             <Link
+            <Link
               href={`/vendors?category=${cat.slug}`}
               prefetch={false}
               className="group relative block h-64 rounded-3xl overflow-hidden border border-neutral-200/80 dark:border-white/10 shadow-sm hover:shadow-md transition-shadow duration-300"
@@ -71,16 +71,16 @@ export default function CategoryGrid() {
                 fill
                 quality={75}
                 sizes="260px"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-110 transform-gpu"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/10 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent pointer-events-none" />
 
-              {/* Floating glass icon badge */}
-              <div className="absolute top-3 left-3 w-10 h-10 rounded-xl bg-white/25 backdrop-blur-md border border-white/30 flex items-center justify-center">
+              {/* Fixed backdrop-blur crash on horizontal scroll cards */}
+              <div className="absolute top-3 left-3 w-10 h-10 rounded-xl bg-obsidian/40 border border-white/30 flex items-center justify-center">
                 <Sparkles size={16} className="text-white" />
               </div>
 
-              <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-obsidian/40 border border-white/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <span className="text-white text-sm">→</span>
               </div>
 

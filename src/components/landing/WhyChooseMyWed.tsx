@@ -13,7 +13,7 @@ const FEATURES = [
   {
     icon: ShieldCheck,
     title: '100% Verified Artisans',
-    description: 'A curated list of Sri Lanka\'s top-rated wedding professionals, reviewed and approved.',
+    description: "A curated list of Sri Lanka's top-rated wedding professionals, reviewed and approved.",
   },
   {
     icon: MapPin,
@@ -46,9 +46,9 @@ export default function WhyChooseMyWed() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             whileHover={{ y: -6 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="glass rounded-3xl p-6 hover:shadow-luxury-gold transition-shadow duration-300"
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: i * 0.08 }}
+            className="bg-white/90 dark:bg-neutral-900/90 border border-neutral-200/80 dark:border-white/10 rounded-3xl p-6 shadow-sm hover:shadow-luxury-gold transition-shadow duration-300 transform-gpu"
           >
             <div className="w-14 h-14 rounded-2xl bg-cherry-gradient flex items-center justify-center mb-5 shadow-luxury">
               <feature.icon size={22} className="text-white" />

@@ -27,15 +27,23 @@ export default function HeroSection() {
   const [query, setQuery] = useState('');
   const [tradition, setTradition] = useState('');
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isMounted, setIsMounted] = useState(false);
 
-  // Auto-play background image slider
+  // Mount Safety Check for SSR Hydration
   useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  // Auto-play background image slider (Only starts after hydration mount)
+  useEffect(() => {
+    if (!isMounted) return;
+
     const interval = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_IMAGES.length);
     }, SLIDE_DURATION_MS);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [isMounted]);
 
   const categoryOptions = [
     { value: '', label: 'All Categories' },
@@ -64,16 +72,16 @@ export default function HeroSection() {
   return (
     <section className="relative overflow-x-clip overflow-y-visible pt-28 pb-32">
       {/* Dynamic Background Carousel */}
-      <div className="absolute inset-0 -z-20 bg-obsidian">
-        <AnimatePresence initial={false}>
+      <div className="absolute inset-0 -z-20 bg-obsidian overflow-hidden transform-gpu">
+        <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={activeSlide}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.2, ease: 'easeInOut' }}
-            className="absolute inset-0"
-            viewport={{ once: true }}
+            transition={{ duration: 1.0, ease: 'easeInOut' }}
+            className="absolute inset-0 transform-gpu"
+            style={{ willChange: 'opacity' }}
           >
             <Image
               src={HERO_IMAGES[activeSlide]}
@@ -81,7 +89,6 @@ export default function HeroSection() {
               fill
               quality={75}
               priority={activeSlide === 0}
-              fetchPriority={activeSlide === 0 ? 'high' : 'auto'}
               sizes="100vw"
               className="object-cover object-center"
             />
@@ -90,9 +97,10 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-ivory/50 via-ivory/20 to-ivory/60 dark:from-obsidian/70 dark:via-obsidian/40 dark:to-obsidian/80" />
       </div>
 
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-cherry/15 dark:bg-cherry/25 rounded-full blur-[120px]" />
-        <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-gold/15 dark:bg-gold/25 rounded-full blur-[120px]" />
+      {/* Decorative Glow Elements */}
+      <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden transform-gpu">
+        <div className="absolute -top-40 -left-40 w-[280px] sm:w-[500px] h-[280px] sm:h-[500px] bg-cherry/15 dark:bg-cherry/25 rounded-full blur-[60px] sm:blur-[90px] transform-gpu" />
+        <div className="absolute -bottom-40 -right-40 w-[280px] sm:w-[500px] h-[280px] sm:h-[500px] bg-gold/15 dark:bg-gold/25 rounded-full blur-[60px] sm:blur-[90px] transform-gpu" />
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
@@ -115,7 +123,7 @@ export default function HeroSection() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <motion.div whileTap={{ scale: 0.97 }} className="w-full sm:w-auto" viewport={{ once: true }}>
+            <motion.div whileTap={{ scale: 0.97 }} className="w-full sm:w-auto transform-gpu">
               <Link
                 href="/vendors"
                 prefetch={false}
@@ -127,7 +135,7 @@ export default function HeroSection() {
                 Find Vendors
               </Link>
             </motion.div>
-            <motion.div whileTap={{ scale: 0.97 }} className="w-full sm:w-auto" viewport={{ once: true }}>
+            <motion.div whileTap={{ scale: 0.97 }} className="w-full sm:w-auto transform-gpu">
               <Link
                 href="/signup?role=vendor"
                 prefetch={false}
@@ -197,7 +205,7 @@ export default function HeroSection() {
             whileTap={{ scale: 0.96 }}
             onClick={handleSearch}
             className="bg-cherry hover:bg-cherry-dark text-white text-sm font-medium
-                       px-6 py-3 rounded-xl transition-all duration-300 shadow-md h-full min-h-[46px] w-full"
+                       px-6 py-3 rounded-xl transition-all duration-300 shadow-md h-full min-h-[46px] w-full transform-gpu"
           >
             Search
           </motion.button>
