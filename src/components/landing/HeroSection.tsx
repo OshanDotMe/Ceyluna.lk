@@ -73,6 +73,7 @@ export default function HeroSection() {
             exit={{ opacity: 0 }}
             transition={{ duration: 1.2, ease: 'easeInOut' }}
             className="absolute inset-0"
+            viewport={{ once: true }}
           >
             <Image
               src={HERO_IMAGES[activeSlide]}
@@ -114,7 +115,7 @@ export default function HeroSection() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <motion.div whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
+            <motion.div whileTap={{ scale: 0.97 }} className="w-full sm:w-auto" viewport={{ once: true }}>
               <Link
                 href="/vendors"
                 prefetch={false}
@@ -126,7 +127,7 @@ export default function HeroSection() {
                 Find Vendors
               </Link>
             </motion.div>
-            <motion.div whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
+            <motion.div whileTap={{ scale: 0.97 }} className="w-full sm:w-auto" viewport={{ once: true }}>
               <Link
                 href="/signup?role=vendor"
                 prefetch={false}

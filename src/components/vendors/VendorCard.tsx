@@ -35,6 +35,7 @@ export default function VendorCard({ vendor, index = 0 }: { vendor: Vendor; inde
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.4, delay: (index % 6) * 0.06 }}
+      viewport={{ once: true }}
     >
       {/* No overflow-hidden here anymore — the logo badge needs to bleed
           past the image's bottom edge without being clipped by the card itself */}

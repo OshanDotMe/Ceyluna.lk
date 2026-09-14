@@ -173,6 +173,7 @@ export default function PricingPackagesTab({ vendor }: { vendor: Vendor }) {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
+                  viewport={{ once: true }}
                   className="rounded-2xl bg-white/35 dark:bg-white/5 border border-white/45 dark:border-white/10 p-5"
                 >
                   <div className="flex items-start gap-3 mb-4">

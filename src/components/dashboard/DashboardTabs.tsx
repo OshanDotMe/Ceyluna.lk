@@ -56,6 +56,7 @@ export default function DashboardTabs({ vendor }: { vendor: Vendor }) {
                   layoutId="dashboard-tab-active"
                   className="absolute inset-0 bg-cherry-gradient rounded-2xl -z-10 shadow-luxury"
                   transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
+                  viewport={{ once: true }}
                 />
               )}
               <tab.icon size={17} className="shrink-0" />

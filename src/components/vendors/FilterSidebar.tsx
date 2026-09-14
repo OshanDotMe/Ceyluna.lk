@@ -114,6 +114,7 @@ export default function FilterSidebar() {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               className="overflow-hidden"
+              viewport={{ once: true }}
             >
               <div className="space-y-1 max-h-64 overflow-y-auto scrollbar-hide pr-1">
                 <label className="flex items-center gap-2 text-sm py-1.5 cursor-pointer">
@@ -205,6 +206,7 @@ export default function FilterSidebar() {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               className="overflow-hidden"
+              viewport={{ once: true }}
             >
               <div className="space-y-1">
                 <label className="flex items-center gap-2 text-sm py-1.5 cursor-pointer">
@@ -257,6 +259,7 @@ export default function FilterSidebar() {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               className="overflow-hidden space-y-3"
+              viewport={{ once: true }}
             >
               <CustomSelect
                 value={province}

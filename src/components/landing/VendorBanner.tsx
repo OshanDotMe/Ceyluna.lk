@@ -47,7 +47,7 @@ export default function VendorBanner() {
             ))}
           </ul>
 
-          <motion.div whileTap={{ scale: 0.97 }} className="w-fit">
+          <motion.div whileTap={{ scale: 0.97 }} className="w-fit" viewport={{ once: true }}>
             <Link
               href="/signup?role=vendor"
               className="flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-semibold text-sm px-7 py-3.5 rounded-full shadow-luxury-gold transition-colors"

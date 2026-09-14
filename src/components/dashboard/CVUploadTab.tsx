@@ -200,6 +200,7 @@ export default function CVUploadTab({ vendorId }: { vendorId: string }) {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
+              viewport={{ once: true }}
               className="overflow-hidden"
             >
               <div className="space-y-3 pt-2">
