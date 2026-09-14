@@ -1,4 +1,4 @@
-// File: src/app/layout.tsx
+// src/app/layout.tsx
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
@@ -6,6 +6,7 @@ import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
 import TopLoader from '@/components/shared/TopLoader';
 import './globals.css';
+import { MotionConfig } from 'framer-motion';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -40,18 +41,20 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preload" href="" as="image" fetchPriority="high" />
+        {/* Mobile Debugger Script */}
         <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
-        <script>eruda.init();</script>
+        <script dangerouslySetInnerHTML={{ __html: 'eruda.init();' }} />
       </head>
       <body
         className={`${cormorant.variable} ${jakarta.variable} font-body bg-ivory text-obsidian dark:bg-obsidian dark:text-ivory transition-colors duration-300`}
       >
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-          <TopLoader />
-          <Navbar />
-          <main className="min-h-screen">{children}</main>
-          <Footer />
+          <MotionConfig reducedMotion="always">
+            <TopLoader />
+            <Navbar />
+            <main className="min-h-screen">{children}</main>
+            <Footer />
+          </MotionConfig>
         </ThemeProvider>
       </body>
     </html>
