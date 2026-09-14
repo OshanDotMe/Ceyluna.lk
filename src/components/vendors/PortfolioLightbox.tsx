@@ -76,7 +76,6 @@ export default function PortfolioLightbox({ images }: { images: PortfolioImage[]
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] bg-obsidian/80 backdrop-blur-md flex items-center justify-center px-4"
             onClick={close}
-            viewport={{ once: true }}
           >
             <button
               onClick={close}

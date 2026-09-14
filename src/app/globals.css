@@ -157,3 +157,23 @@
   }
 }
 
+/* iOS Safari WebKit Layer Eviction & White Screen Fix */
+@media (max-width: 768px) {
+  /* Dynamic blur effects නිසා Mobile GPU එක Crash වීම වැළැක්වීම */
+  *, ::before, ::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Browser එකට DOM elements Forcefully render කරවීම */
+  main, section, div {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+}
+
+/* Dynamic height issue fix for mobile safari URL bar */
+html, body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+}

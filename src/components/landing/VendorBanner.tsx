@@ -20,7 +20,7 @@ export default function VendorBanner() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-50px' }}
         transition={{ duration: 0.6 }}
-        className="glass-strong rounded-[2.5rem] overflow-hidden grid grid-cols-1 lg:grid-cols-2 items-stretch"
+        className="glass-strong rounded-[2.5rem] overflow-x-hidden grid grid-cols-1 lg:grid-cols-2 items-stretch"
       >
         {/* Left: copy */}
         <div className="p-8 md:p-12 flex flex-col justify-center">
