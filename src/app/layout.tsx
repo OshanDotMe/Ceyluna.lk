@@ -27,9 +27,13 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Ceyluna | Sri Lanka's Premier Luxury Wedding Directory",
-  description:
-    "Connect with Sri Lanka's finest wedding vendors — photographers, venues, planners, and more.",
+  metadataBase: new URL('https://ceyluna.lk'),
+  title: {
+    default: 'Ceyluna | Sri Lanka Premier Wedding Directory',
+    template: '%s | Ceyluna',
+  },
+  description: 'Discover and connect with Sri Lanka’s most trusted wedding vendors from photographers to venues.',
+  keywords: ['Sri Lanka wedding', 'Wedding vendors', 'Bridal dressing', 'Wedding photographers Sri Lanka'],
 };
 
 export const viewport: Viewport = {
