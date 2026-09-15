@@ -12,6 +12,7 @@ import WriteReviewForm from '@/components/vendors/WriteReviewForm';
 import CustomWhatsAppButton from '@/components/vendors/CustomWhatsAppButton';
 import PricingPackages from '@/components/vendors/PricingPackages';
 import CulturalBadge from '@/components/vendors/CulturalBadge';
+import { Metadata } from 'next';
 
 const PortfolioLightbox = nextDynamic(() => import('@/components/vendors/PortfolioLightbox'), {
   loading: () => (
@@ -20,6 +21,20 @@ const PortfolioLightbox = nextDynamic(() => import('@/components/vendors/Portfol
     </div>
   ),
 });
+
+export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+  const vendor = await getVendorById(params.id);
+
+  if (!vendor) return { title: 'Vendor Not Found' };
+
+  return {
+    title: `${vendor.name} - Wedding Vendor in ${vendor.city}`,
+    description: vendor.shortDescription?.slice(0, 160) || 'Find top wedding vendors on Ceyluna.',
+    openGraph: {
+      images: [vendor.logoUrl || '/default-og.jpg'],
+    },
+  };
+}
 
 export const dynamic = 'force-dynamic';
 
