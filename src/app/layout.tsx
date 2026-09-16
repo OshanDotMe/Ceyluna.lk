@@ -32,8 +32,19 @@ export const metadata: Metadata = {
     default: 'Ceyluna | Sri Lanka Premier Wedding Directory',
     template: '%s | Ceyluna',
   },
+  icons: {
+    icon: '/icon.png',
+    apple: '/apple-icon.png',
+    other: [
+      {
+        rel: 'apple-touch-icon-precomposed',
+        url: '/apple-icon-precomposed.png',
+      },
+    ],
+  },
   description: 'Discover and connect with Sri Lanka’s most trusted wedding vendors from photographers to venues.',
   keywords: ['Sri Lanka wedding', 'Wedding vendors', 'Bridal dressing', 'Wedding photographers Sri Lanka'],
+  manifest: '/site.webmanifest',
 };
 
 export const viewport: Viewport = {
