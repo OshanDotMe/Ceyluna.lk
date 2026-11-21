@@ -6,7 +6,7 @@ export default function SuspendedPage() {
           <span className="w-3 h-3 rounded-full bg-red-500 animate-pulse" />
         </div>
 
-        <h1 className="text-xl font-semibold tracking-tight text-white mb-2">
+        <h1 className="text-lg font-semibold tracking-tight text-white mb-2">
           SITE TEMPORARILY SUSPENDED - NON-PAYMENT
         </h1>
 
