@@ -11,7 +11,7 @@ export default function SuspendedPage() {
         </h1>
 
         <p className="text-sm text-neutral-400 leading-relaxed mb-6">
-          SITE SUSPENDED — NON-PAYMENT
+          SITE SUSPENDED - NON-PAYMENT
           This website has been suspended because the development and service payments have not been settled.
           Access remains locked until full payment is received.
         </p>
