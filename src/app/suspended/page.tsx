@@ -6,12 +6,12 @@ export default function SuspendedPage() {
           <span className="w-3 h-3 rounded-full bg-red-500 animate-pulse" />
         </div>
 
-        <h1 className="text-lg font-semibold tracking-tight text-white mb-2">
-          SITE TEMPORARILY SUSPENDED - NON-PAYMENT
+        <h1 className="text-xl font-semibold tracking-tight text-white mb-2">
+          SITE SUSPENDED - NON-PAYMENT
         </h1>
 
         <p className="text-sm text-neutral-400 leading-relaxed mb-6">
-          This website has been suspended because the development and service payments have not been settled.
+          This website has been temporarily suspended because the development and service payments have not been settled.
           Access remains locked until full payment is received.
         </p>
 
