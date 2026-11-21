@@ -7,11 +7,10 @@ export default function SuspendedPage() {
         </div>
 
         <h1 className="text-xl font-semibold tracking-tight text-white mb-2">
-          Service Temporarily Suspended
+          SITE TEMPORARILY SUSPENDED - NON-PAYMENT
         </h1>
 
         <p className="text-sm text-neutral-400 leading-relaxed mb-6">
-          SITE SUSPENDED - NON-PAYMENT
           This website has been suspended because the development and service payments have not been settled.
           Access remains locked until full payment is received.
         </p>
