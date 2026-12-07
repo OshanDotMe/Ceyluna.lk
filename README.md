@@ -1,41 +1,36 @@
-# Ceyluna — Wedding Directory Platform
+# Ceyluna
 
-> **Project Status:** Client Commissioned Project  
-> **Ownership & Rights:** Developed as a custom client project. All source code, system architecture, and deployment configurations remain under developer control unless explicitly transferred upon full settlement.
+> **Custom client-commissioned project.** All source code, architecture, and intellectual property rights belong to the developer, **Oshan Adithya**. No copying, redistribution, or reuse without written permission.
 
----
+Luxury wedding vendor directory for Sri Lanka. Couples find verified vendors by category, location, and wedding tradition, then contact them directly on WhatsApp with no commission.
 
-## Overview
+## Features
 
-**Ceyluna** is a web-based wedding vendor and directory platform built with **Next.js** and **Supabase**. It is designed to help couples discover and browse wedding service providers and manage directory listings efficiently.
-
----
-
-## Key Features
-
-* **Vendor Directory & Listings:** Browse and filter wedding service providers and vendor profiles.
-* **Authentication & Session Handling:** User and session management integrated with Supabase.
-* **Access & Maintenance Control:** Middleware-level access control and temporary maintenance/suspension routing.
-
----
+- Vendor directory with filters (category, sub-category, province, district, tradition, search) and pagination
+- Vendor profiles with portfolio lightbox, pricing packages, credentials, and reviews
+- Role-based auth: Couple, Vendor, Admin
+- Vendor dashboard: profile, pricing, portfolio (drag-and-drop), credentials, review replies
+- Admin panel: approvals, feature/suspend vendors, platform stats
+- Couple-only reviews, favorites, password reset, email notifications
+- Light/dark mode, fully responsive
 
 ## Tech Stack
 
-* **Framework:** Next.js (App Router, TypeScript)
-* **Styling:** Tailwind CSS
-* **Backend & Database:** Supabase
-* **Deployment:** Vercel
+Next.js 14 · React · TypeScript · Tailwind CSS · Framer Motion · Supabase (PostgreSQL, Auth, Storage) · Resend · Vercel
 
----
 
-## Project Structure (Overview)
+## Folder Structure
 
-* `src/app/` — Application routes, pages, and layouts
-* `src/middleware.ts` — Request routing and access/maintenance control
-* `src/lib/` — Utility helpers and Supabase integration
+```
+src/
+├── app/          # Routes (vendors, dashboard, admin, auth)
+├── components/   # shared, landing, vendors, dashboard, admin
+├── lib/          # constants, supabase clients, queries, email
+└── types/        # shared TypeScript types
+sql/              # database migrations
+public/           # static assets
+```
 
----
+## License
 
-## Client & Licensing Notice
-
-This repository was created for a **client project**. Unauthorized copying, redistribution, or public deployment without explicit written permission from the developer/rights holder is not permitted.
+© 2026 Oshan Adithya. All rights reserved. Proprietary software, no license granted without written permission.
