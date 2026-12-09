@@ -14,10 +14,11 @@
 //   ],
 // };
 
+import { Truck } from "lucide-react";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const SITE_SUSPENDED = false; 
+const SITE_SUSPENDED = true; 
 
 export function middleware(request: NextRequest) {
   if (SITE_SUSPENDED) {
