@@ -16,7 +16,7 @@ Luxury wedding vendor directory for Sri Lanka. Couples find verified vendors by 
 
 ## Tech Stack
 
-Next.js 14 · React · TypeScript · Tailwind CSS · Framer Motion · Supabase (PostgreSQL, Auth, Storage) · Resend · Vercel
+Next.js 14 · React · TypeScript · Tailwind CSS · Supabase (PostgreSQL, Auth, Storage) · Resend · Vercel
 
 
 ## Folder Structure
